@@ -1,0 +1,9 @@
+{
+    "type": "bug",
+    "message": "Makes the border of empty checkboxes and radio buttons easier to see",
+    "issue_origin": "github",
+    "issue_number": 7213,
+    "domain": "core",
+    "bullet_points": [],
+    "created_at": "2026-12-29"
+}

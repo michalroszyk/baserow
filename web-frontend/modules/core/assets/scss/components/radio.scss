@@ -53,7 +53,7 @@
   height: 100%;
   border-radius: 50%;
   background-color: #fff;
-  border: 1px solid $palette-neutral-400;
+  border: 1px solid $palette-neutral-800;
   cursor: pointer;
 
   @include elevation($elevation-low);
@@ -67,6 +67,7 @@
 
 .radio__input input[type='radio']:disabled + label {
   background-color: $palette-neutral-100;
+  border-color: $palette-neutral-400;
   box-shadow: none;
   cursor: not-allowed;
 }

@@ -29,7 +29,7 @@
   text-align: center;
   cursor: pointer;
   user-select: none;
-  border: 1px solid $palette-neutral-400;
+  border: 1px solid $palette-neutral-800;
   box-shadow: 0 1px 2px 0 rgba(7, 8, 16, 0.1);
   display: flex;
   justify-content: center;
@@ -64,6 +64,7 @@
   .checkbox--disabled:not(.checkbox--checked) & {
     cursor: not-allowed;
     background-color: $palette-neutral-100;
+    border-color: $palette-neutral-400;
     box-shadow: none;
   }
 
