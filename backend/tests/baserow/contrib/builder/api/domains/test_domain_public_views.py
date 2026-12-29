@@ -188,7 +188,7 @@ def test_get_public_builder_by_domain_name(api_client, data_fixture):
     response_json = response.json()
 
     assert response.status_code == HTTP_200_OK
-    assert response_json["theme"]["primary_color"] == "#5190efff"
+    assert response_json["theme"]["primary_color"] == "#4e5cfeff"
 
     del response_json["theme"]  # We are not testing the theme response here.
 
@@ -325,7 +325,7 @@ def test_get_builder_preview_by_id(api_client, data_fixture):
     response_json = response.json()
 
     assert response.status_code == HTTP_200_OK
-    assert response_json["theme"]["primary_color"] == "#5190efff"
+    assert response_json["theme"]["primary_color"] == "#4e5cfeff"
 
     del response_json["theme"]  # We are not testing the theme response here.
 

@@ -203,7 +203,7 @@ def test_list_builder_applications_theme(
 
     assert response_json[0]["theme"]["primary_color"] == "#ccccccff"
     assert response_json[0]["theme"]["secondary_color"] == "#0eaa42ff"
-    assert response_json[1]["theme"]["primary_color"] == "#5190efff"
+    assert response_json[1]["theme"]["primary_color"] == "#4e5cfeff"
 
 
 @pytest.mark.django_db

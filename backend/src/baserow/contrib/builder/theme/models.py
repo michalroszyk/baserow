@@ -25,7 +25,7 @@ class ThemeConfigBlock(models.Model):
 
 class ColorThemeConfigBlock(ThemeConfigBlock):
     primary_color = models.CharField(
-        max_length=COLOR_FIELD_MAX_LENGTH, default="#5190efff"
+        max_length=COLOR_FIELD_MAX_LENGTH, default="#4e5cfeff"
     )
     secondary_color = models.CharField(
         max_length=COLOR_FIELD_MAX_LENGTH, default="#0eaa42ff"
@@ -276,7 +276,7 @@ class ButtonThemeConfigBlockMixin(models.Model):
     )
     button_hover_background_color = models.CharField(
         max_length=COLOR_FIELD_MAX_LENGTH,
-        default="#96baf6ff",
+        default="#4653e5ff",
         blank=True,
         help_text="The background color of buttons when hovered",
     )
@@ -306,7 +306,7 @@ class ButtonThemeConfigBlockMixin(models.Model):
     )
     button_active_border_color = models.CharField(
         max_length=COLOR_FIELD_MAX_LENGTH,
-        default="#275d9f",
+        default="#3e4acbff",
         blank=True,
         help_text="The border color of buttons when active",
     )
@@ -344,13 +344,13 @@ class LinkThemeConfigBlockMixin(models.Model):
     )
     link_hover_text_color = models.CharField(
         max_length=COLOR_FIELD_MAX_LENGTH,
-        default="#96baf6ff",
+        default="#4653e5ff",
         blank=True,
         help_text="The hover color of links when hovered",
     )
     link_active_text_color = models.CharField(
         max_length=COLOR_FIELD_MAX_LENGTH,
-        default="#275d9f",
+        default="#3e4acbff",
         blank=True,
         help_text="The hover color of links when active",
     )
