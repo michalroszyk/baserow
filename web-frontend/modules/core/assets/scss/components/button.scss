@@ -86,9 +86,9 @@
 
 .button--danger {
   @include button-style(
-    $palette-red-600,
     $palette-red-700,
     $palette-red-800,
+    $palette-red-900,
     $white,
     $palette-red-200
   );
