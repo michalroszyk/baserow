@@ -190,9 +190,9 @@ export default {
               bottomRight: 0,
             },
             borderWidth: 1,
-            borderColor: '#5190ef',
-            backgroundColor: '#5190ef',
-            hoverBackgroundColor: '#5190ef',
+            borderColor: '#4e5cfe',
+            backgroundColor: '#4e5cfe',
+            hoverBackgroundColor: '#4e5cfe',
           },
         },
       }

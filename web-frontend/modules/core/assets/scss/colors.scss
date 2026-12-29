@@ -27,9 +27,9 @@ $palette-blue-100: #dae4fd !default;
 $palette-blue-200: #acc8f8 !default;
 $palette-blue-300: #96baf6 !default;
 $palette-blue-400: #689ef1 !default;
-$palette-blue-500: #5190ef !default;
-$palette-blue-600: #4783db !default;
-$palette-blue-700: #3c76c7 !default;
+$palette-blue-500: $palette-indigo-500 !default;
+$palette-blue-600: #4653e5 !default;
+$palette-blue-700: #3e4acb !default;
 $palette-blue-800: #275d9f !default;
 $palette-blue-900: #1d508b !default;
 $palette-blue-1000: #124377 !default;
@@ -241,7 +241,7 @@ $colors: (
   'darker-pink': $color-pink-400,
   'darker-gray': $color-neutral-400,
 
-  'muted-blue': $palette-blue-700,
+  'muted-blue': #3c76c7,
   'muted-green': $palette-green-700,
   'muted-cyan': $palette-cyan-700,
   'muted-yellow': $palette-yellow-700,
