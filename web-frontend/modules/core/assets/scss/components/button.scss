@@ -1,4 +1,6 @@
 .button {
+  @extend %button-focus;
+
   cursor: pointer;
   margin-bottom: 0;
   white-space: nowrap;

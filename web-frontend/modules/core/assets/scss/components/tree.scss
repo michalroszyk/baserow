@@ -455,7 +455,7 @@ $tree-group-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   &:focus-visible {
-    outline: 2px solid $palette-blue-500;
+    outline: $focus-ring;
     outline-offset: 2px;
   }
 }

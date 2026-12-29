@@ -390,7 +390,7 @@ thead + .data-table__row-group .data-table__table-cell-content {
 .data-table__more:focus-visible,
 .data-table__expand:focus-visible,
 .data-table__table-cell-head-link:focus-visible {
-  outline: 2px solid $palette-blue-500;
+  outline: $focus-ring;
   outline-offset: 2px;
 }
 

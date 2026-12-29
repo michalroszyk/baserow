@@ -13,7 +13,7 @@
   cursor: pointer;
 
   &:focus-visible {
-    outline: 1px solid $palette-neutral-700;
+    outline: $focus-ring;
     outline-offset: 2px;
   }
 }
@@ -58,8 +58,9 @@
     }
 
     &:focus-visible {
-      outline: 1px solid $palette-neutral-700;
+      outline: $focus-ring;
       outline-offset: -1px;
+      box-shadow: none;
     }
   }
 

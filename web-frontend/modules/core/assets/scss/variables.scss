@@ -44,6 +44,9 @@ $rounded-xl: 12px !default;
 $rounded-2xl: 16px !default;
 $rounded-3xl: 24px !default;
 
+// The keyboard focus ring. The white gap keeps it visible on dark surfaces.
+$focus-ring: 2px solid $palette-neutral-1300 !default;
+
 $elevation-low: 0 1px 2px 0 rgba($palette-neutral-1300, 0.1) !default;
 $elevation-medium: 0 6px 12px 0 rgba($palette-neutral-1300, 0.08) !default;
 $elevation-high: 0 8px 24px 0 rgba($palette-neutral-1300, 0.12) !default;

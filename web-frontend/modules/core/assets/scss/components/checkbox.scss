@@ -40,13 +40,14 @@
 
   @include rounded($rounded);
 
-  .checkbox__native:focus-visible + & {
-    @include elevation($elevation-low);
-  }
-
   .checkbox--small & {
     width: 14px;
     height: 14px;
+  }
+
+  .checkbox__native:focus-visible + & {
+    outline: $focus-ring;
+    outline-offset: 2px;
   }
 
   .checkbox--error:not(.checkbox--disabled) & {

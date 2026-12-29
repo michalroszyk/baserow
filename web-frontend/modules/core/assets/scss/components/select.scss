@@ -204,6 +204,11 @@
   .select__item-link:active & {
     color: $palette-neutral-900;
   }
+
+  // The ellipsis cuts off everything outside this box.
+  .checkbox__native:focus-visible + .checkbox__button {
+    outline-offset: -2px;
+  }
 }
 
 // The checkbox shown for multi-select items is purely presentational; selection

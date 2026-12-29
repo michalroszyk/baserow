@@ -84,7 +84,7 @@
 }
 
 .radio__input input[type='radio']:focus-visible + label {
-  outline: 2px solid $palette-blue-500;
+  outline: $focus-ring;
   outline-offset: 2px;
 }
 

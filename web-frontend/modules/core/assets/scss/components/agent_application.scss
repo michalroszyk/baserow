@@ -37,7 +37,7 @@
   @include rounded($rounded-3xl);
 
   &:focus-visible {
-    outline: 2px solid $palette-blue-500;
+    outline: $focus-ring;
     outline-offset: 2px;
   }
 }
@@ -128,8 +128,9 @@
   @include rounded($rounded-md);
 
   &:focus-visible {
-    outline: 2px solid $palette-blue-500;
+    outline: $focus-ring;
     outline-offset: -2px;
+    box-shadow: none;
   }
 
   &.agent-conversations__item--selected,
@@ -272,8 +273,9 @@
   }
 
   &:focus-visible {
-    outline: 2px solid $palette-blue-500;
+    outline: $focus-ring;
     outline-offset: -2px;
+    box-shadow: none;
   }
 }
 
@@ -615,7 +617,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid $palette-blue-500;
+    outline: $focus-ring;
     border-radius: 4px;
   }
 }
@@ -692,8 +694,9 @@
   }
 
   &:focus-visible {
-    outline: 2px solid $palette-blue-500;
+    outline: $focus-ring;
     outline-offset: -2px;
+    box-shadow: none;
   }
 
   .button-text__icon {
@@ -974,7 +977,7 @@
 }
 
 .agent-workspace-tools__switch:focus-visible {
-  outline: 2px solid $palette-blue-500;
+  outline: $focus-ring;
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -1039,7 +1042,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid $palette-blue-500;
+    outline: $focus-ring;
     outline-offset: 2px;
   }
 
@@ -1254,7 +1257,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid $palette-blue-500;
+    outline: $focus-ring;
     outline-offset: 2px;
   }
 }

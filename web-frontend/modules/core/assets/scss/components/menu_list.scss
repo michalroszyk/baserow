@@ -46,8 +46,9 @@
   }
 
   &:focus-visible {
-    outline: 1px solid $palette-blue-500;
+    outline: $focus-ring;
     outline-offset: -1px;
+    box-shadow: none;
   }
 
   &.menu-list__item-button--disabled {

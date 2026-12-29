@@ -195,7 +195,7 @@ $chat-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   &:focus-visible {
-    outline: 2px solid $palette-blue-500;
+    outline: $focus-ring;
   }
 }
 
@@ -280,7 +280,7 @@ $chat-ease: cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
 
   &:focus-visible {
-    outline: 2px solid $palette-blue-500;
+    outline: $focus-ring;
     border-radius: 4px;
   }
 }
@@ -420,7 +420,7 @@ $chat-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   &:focus-visible {
-    outline: 2px solid $palette-blue-700;
+    outline: $focus-ring;
     outline-offset: 2px;
   }
 }
@@ -476,7 +476,7 @@ $chat-ease: cubic-bezier(0.22, 1, 0.36, 1);
   overflow-wrap: anywhere;
 
   &:focus-visible {
-    outline: 2px solid $palette-blue-500;
+    outline: $focus-ring;
   }
 }
 
@@ -608,7 +608,7 @@ $chat-ease: cubic-bezier(0.22, 1, 0.36, 1);
     @include rounded($rounded);
 
     &:focus-visible {
-      outline: 2px solid $palette-blue-500;
+      outline: $focus-ring;
       outline-offset: 1px;
     }
   }
@@ -783,7 +783,7 @@ $chat-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   &:focus-visible {
-    outline: 2px solid $palette-blue-500;
+    outline: $focus-ring;
     outline-offset: 2px;
   }
 }
@@ -858,7 +858,7 @@ $chat-ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   &:focus-visible {
-    outline: 2px solid $palette-blue-500;
+    outline: $focus-ring;
     outline-offset: 2px;
   }
 }

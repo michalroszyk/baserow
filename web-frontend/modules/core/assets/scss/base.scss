@@ -30,6 +30,28 @@ strong {
   outline: 0;
 }
 
+// Everything that takes keyboard focus shows the same ring, also in published
+// applications.
+:focus-visible {
+  outline: $focus-ring;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px $palette-neutral-0;
+}
+
+// Text fields show focus with their border instead, because the browser reports
+// :focus-visible for them on a mouse click too. Dialogs and other containers that
+// only receive focus from code get no ring.
+:where(
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  textarea,
+  [contenteditable='true'],
+  [role='dialog'],
+  [tabindex='-1']:not([role])
+):focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+
 hr {
   border: none;
   margin: 0;

@@ -80,7 +80,9 @@
   color: $palette-neutral-1200;
 
   &:focus-visible {
-    outline: none;
+    outline: $focus-ring;
+    outline-offset: -2px;
+    box-shadow: none;
   }
 }
 
@@ -181,6 +183,7 @@ button.sidebar-workspace-picker__item,
 .sidebar-workspace-picker__actions:focus-visible,
 .sidebar-workspace-picker__add:focus-visible,
 .workspace-context__action:focus-visible {
-  outline: 2px solid $palette-blue-500;
+  outline: $focus-ring;
   outline-offset: -2px;
+  box-shadow: none;
 }

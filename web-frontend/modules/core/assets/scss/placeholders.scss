@@ -34,7 +34,7 @@
 
 %button-focus {
   &:focus-visible {
-    outline: 2px solid $palette-neutral-1300;
+    outline: $focus-ring;
     outline-offset: 2px;
     box-shadow: 0 0 0 2px $palette-neutral-0;
   }
@@ -43,7 +43,7 @@
 // Grid headers and full-height navigation buttons touch a clipping edge.
 %button-focus-inset {
   &:focus-visible {
-    outline: 2px solid $palette-neutral-1300;
+    outline: $focus-ring;
     outline-offset: -2px;
     box-shadow: inset 0 0 0 4px $palette-neutral-0;
   }
