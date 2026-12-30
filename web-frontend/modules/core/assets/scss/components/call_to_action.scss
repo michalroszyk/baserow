@@ -5,7 +5,7 @@
   font-size: 16px;
   border: 1px dashed $color-neutral-400;
   box-sizing: border-box;
-  color: $color-neutral-500;
+  color: $palette-neutral-900;
   background-color: $white;
   text-align: center;
 
@@ -13,7 +13,7 @@
   @include rounded($rounded-md);
 
   &:hover {
-    color: $color-neutral-600;
+    color: $palette-neutral-900;
     border-color: $color-neutral-600;
   }
 }

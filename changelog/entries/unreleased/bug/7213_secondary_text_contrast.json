@@ -1,0 +1,9 @@
+{
+    "type": "bug",
+    "message": "Makes secondary texts and placeholders easier to read with a darker grey",
+    "issue_origin": "github",
+    "issue_number": 7213,
+    "domain": "core",
+    "bullet_points": [],
+    "created_at": "2026-12-30"
+}

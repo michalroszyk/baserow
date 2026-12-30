@@ -91,7 +91,7 @@
     -webkit-box-orient: vertical;
 
     p {
-      color: $color-neutral-600;
+      color: $palette-neutral-900;
       font-weight: 400;
     }
   }
@@ -201,7 +201,7 @@
   line-height: 160%;
   margin-bottom: 30px;
   white-space: normal;
-  color: $color-neutral-500;
+  color: $palette-neutral-900;
 }
 
 .notification-panel__refresh-hint {

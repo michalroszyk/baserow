@@ -55,7 +55,7 @@
   border-top-right-radius: $rounded-md;
 
   &::placeholder {
-    color: $palette-neutral-700;
+    color: $palette-neutral-900;
   }
 }
 
@@ -183,7 +183,7 @@
 
 .workspace-search__loading-more-text {
   font-size: 12px;
-  color: $palette-neutral-700;
+  color: $palette-neutral-900;
 }
 
 .workspace-search__empty,
@@ -195,7 +195,7 @@
   justify-content: center;
   padding: 40px 20px;
   text-align: center;
-  color: $palette-neutral-800;
+  color: $palette-neutral-900;
 }
 
 .workspace-search__empty-icon,
@@ -220,13 +220,13 @@
 
 .workspace-search__loading-text {
   font-size: 14px;
-  color: $palette-neutral-800;
+  color: $palette-neutral-900;
 }
 
 .workspace-search__empty-subtitle,
 .workspace-search__welcome-subtitle {
   font-size: 14px;
-  color: $palette-neutral-700;
+  color: $palette-neutral-900;
   line-height: 1.4;
 }
 
@@ -265,7 +265,7 @@
   line-height: 24px;
   background-color: $white;
   border: 1px solid $palette-neutral-400;
-  color: $palette-neutral-700;
+  color: $palette-neutral-900;
   border-radius: 4px;
   padding: 0 4px;
 

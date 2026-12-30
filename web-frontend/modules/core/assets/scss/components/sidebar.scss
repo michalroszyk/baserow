@@ -109,7 +109,7 @@ $sidebar-home-inset: calc(($sidebar-home-size - $sidebar-brand-height) / 2);
   place-items: center;
   width: $sidebar-home-size;
   height: $sidebar-home-size;
-  color: $palette-neutral-700;
+  color: $palette-neutral-900;
   border-radius: $rounded-md;
 
   &:hover {
@@ -536,7 +536,7 @@ $sidebar-home-inset: calc(($sidebar-home-size - $sidebar-brand-height) / 2);
 
 .sidebar__foot-link {
   position: relative;
-  color: $palette-neutral-700;
+  color: $palette-neutral-900;
 
   @include center-text(24px, 16px);
   @include rounded($rounded-md);
@@ -641,7 +641,7 @@ $sidebar-home-inset: calc(($sidebar-home-size - $sidebar-brand-height) / 2);
 
 .sidebar__item-count {
   margin-left: auto;
-  color: $palette-neutral-700;
+  color: $palette-neutral-900;
 }
 
 .sidebar__search {
@@ -684,7 +684,7 @@ $sidebar-home-inset: calc(($sidebar-home-size - $sidebar-brand-height) / 2);
   min-width: 0;
   font-size: 12px;
   line-height: 12px;
-  color: $palette-neutral-700;
+  color: $palette-neutral-900;
   font-weight: 400;
 }
 
@@ -703,7 +703,7 @@ $sidebar-home-inset: calc(($sidebar-home-size - $sidebar-brand-height) / 2);
     font-family: inherit;
     font-size: 10px;
     font-weight: 700;
-    color: $palette-neutral-700;
+    color: $palette-neutral-900;
     height: 16px;
     line-height: 16px;
     padding: 0;

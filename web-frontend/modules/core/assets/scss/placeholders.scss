@@ -27,7 +27,7 @@
 
 @mixin contenteditable-placeholder() {
   span[contenteditable='false'][placeholder]:empty::before {
-    color: $color-neutral-500;
+    color: $palette-neutral-900;
     content: attr(placeholder);
   }
 }

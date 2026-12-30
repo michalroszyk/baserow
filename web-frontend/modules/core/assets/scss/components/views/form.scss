@@ -325,7 +325,7 @@
 
 .form-view__description-placeholder {
   flex: 1 1 auto;
-  color: $palette-neutral-700;
+  color: $palette-neutral-900;
   cursor: text;
 }
 
@@ -385,7 +385,7 @@
   padding: 30px;
   border: dashed 1px $color-neutral-200;
   font-size: 16px;
-  color: $color-neutral-600;
+  color: $palette-neutral-900;
   line-height: 160%;
   text-align: center;
 
@@ -534,7 +534,7 @@
   font-size: 13px;
   line-height: 160%;
   margin-bottom: 20px;
-  color: $color-neutral-500;
+  color: $palette-neutral-900;
   display: inline-block;
 
   // Wrap long unbroken words instead of overflowing horizontally. The
@@ -629,7 +629,7 @@
 .form-view__report-abuse {
   @extend %ellipsis;
 
-  color: $palette-neutral-700;
+  color: $palette-neutral-900;
   font-size: 12px;
   text-decoration: none;
 

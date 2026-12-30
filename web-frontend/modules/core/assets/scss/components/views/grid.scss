@@ -522,7 +522,7 @@
 }
 
 .grid-view__group-value-empty {
-  color: $palette-neutral-700;
+  color: $palette-neutral-900;
 }
 
 .grid-view__group-count {
@@ -754,7 +754,7 @@
 }
 
 .grid-view__group-by-banner-value-empty {
-  color: $palette-neutral-700;
+  color: $palette-neutral-900;
   font-style: italic;
 }
 
@@ -1049,7 +1049,7 @@
 
   &.cell-error {
     background-color: $color-error-100;
-    color: $color-neutral-500;
+    color: $palette-neutral-900;
   }
 
   .grid-view__row--selected & {

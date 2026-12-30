@@ -210,7 +210,7 @@ $chat-ease: cubic-bezier(0.22, 1, 0.36, 1);
   margin: 0 2px;
   font-size: 12px;
   line-height: 14px;
-  color: $palette-neutral-700;
+  color: $palette-neutral-900;
 }
 
 .chat-typing {
@@ -251,7 +251,7 @@ $chat-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .chat-step-group--running {
-  color: $palette-neutral-700;
+  color: $palette-neutral-900;
 }
 
 .chat-step-group__heading {
@@ -750,7 +750,7 @@ $chat-ease: cubic-bezier(0.22, 1, 0.36, 1);
     color: $palette-neutral-1200;
 
     &::placeholder {
-      color: $palette-neutral-700;
+      color: $palette-neutral-900;
       opacity: 1;
     }
 

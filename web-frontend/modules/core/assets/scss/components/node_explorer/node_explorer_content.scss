@@ -23,7 +23,7 @@
 .node-explorer-content__value {
   flex: 1 1000 auto;
   min-width: min(30%, calc(var(--node-explorer-content-value-length) * 1ch));
-  color: $palette-neutral-700;
+  color: $palette-neutral-900;
 
   @extend %ellipsis;
 }
