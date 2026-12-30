@@ -11,6 +11,13 @@
   &.header--dark-border {
     border-bottom-color: $palette-neutral-400;
   }
+
+  // The items keep their size, so on a narrow screen or with a high zoom they scroll sideways
+  // instead of making the whole page wider.
+  @media screen and (max-width: $collapsible-panel-breakpoint) {
+    overflow: auto hidden;
+    scrollbar-width: none;
+  }
 }
 
 // The placeholder itself is a `SkeletonBlock`, this only positions it.

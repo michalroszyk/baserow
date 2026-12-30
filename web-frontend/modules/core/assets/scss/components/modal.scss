@@ -145,6 +145,92 @@
   margin-right: 4px;
 }
 
+.modal__sidebar-toggle {
+  @extend %modal-close;
+
+  display: none;
+  margin-right: 4px;
+}
+
+.modal__sidebar-close {
+  @extend %modal-close;
+
+  display: none;
+}
+
+@media screen and (max-width: $modal-sidebar-breakpoint) {
+  .modal__box.modal__box--with-sidebar {
+    margin: 16px;
+    overflow-x: hidden;
+
+    &.modal__box--full-height {
+      height: calc(100% - 32px);
+    }
+  }
+
+  .modal__sidebar-toggle {
+    display: inline-flex;
+  }
+
+  .modal__sidebar-close {
+    display: flex;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+  }
+
+  .modal__collapse {
+    display: none;
+  }
+
+  .modal__sidebar-backdrop {
+    @include absolute(0);
+
+    z-index: 3;
+    background-color: rgba($palette-neutral-1300, 0.24);
+  }
+
+  .modal__box-sidebar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 4;
+    width: 300px;
+    max-width: calc(100% - 32px);
+    visibility: hidden;
+    transition:
+      transform 0.2s ease-out,
+      visibility 0s linear 0.2s;
+
+    &.modal__box-sidebar--left {
+      left: 0;
+      transform: translateX(-100%);
+    }
+
+    &.modal__box-sidebar--right {
+      right: 0;
+      padding-top: 40px;
+      transform: translateX(100%);
+    }
+
+    &.modal__box-sidebar--open {
+      visibility: visible;
+      transform: none;
+      transition-delay: 0s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .modal__box--with-sidebar
+    .modal__box-content:not(.modal__box-content-no-padding) {
+    padding: 48px 20px 24px;
+  }
+}
+
 .modal__head {
   padding-bottom: 24px;
   margin-bottom: 24px;

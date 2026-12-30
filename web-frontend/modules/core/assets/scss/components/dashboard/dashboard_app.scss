@@ -3,8 +3,19 @@
 }
 
 .dashboard-app__layout-scrollable {
+  width: calc(100% - var(--dashboard-sidebar-width, 0px));
   height: 100%;
   overflow: auto;
+
+  // The settings of the widget lie over the dashboard here.
+  @media screen and (max-width: $collapsible-panel-breakpoint) {
+    width: 100%;
+  }
+}
+
+.dashboard-app__sidebar {
+  display: flex;
+  flex-direction: column;
 }
 
 .dashboard-app__content {
@@ -31,6 +42,10 @@
 
 .dashboard-app__content--editing {
   min-width: 400px;
+
+  @media screen and (max-width: $collapsible-panel-breakpoint) {
+    min-width: 0;
+  }
 
   &.dashboard-app__content--with-widgets {
     // Keep the editing canvas usable inside the horizontally scrolling pane.

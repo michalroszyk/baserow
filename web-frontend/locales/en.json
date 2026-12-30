@@ -540,6 +540,8 @@
     "excel": "Import an Excel file"
   },
   "apiDocs": {
+    "showMenu": "Show menu",
+    "hideMenu": "Hide menu",
     "intro": "Introduction",
     "authent": "Authentication",
     "listTables": "List tables",

@@ -30,12 +30,17 @@
           />
         </client-only>
       </div>
-      <div v-if="activeSidePanel" class="automation-workflow__side-panel">
+      <CollapsiblePanel
+        v-if="activeSidePanel"
+        class="automation-workflow__side-panel"
+        :label="$t('automationWorkflow.showSettings')"
+        :open-on="`${activeSidePanel}-${selectedNodeId}`"
+      >
         <EditorSidePanels
           :active-side-panel="activeSidePanel"
           :data-highlight="activeSidePanelType?.guidedTourAttr"
         />
-      </div>
+      </CollapsiblePanel>
     </div>
   </div>
 </template>

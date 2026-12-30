@@ -9,6 +9,11 @@
   display: flex;
   padding-left: 34px;
 
+  // The name goes above the description, because next to each other they don't fit.
+  @media screen and (max-width: 480px) {
+    display: block;
+  }
+
   &::before {
     content: '';
     width: 20px;
@@ -66,6 +71,7 @@
 .api-docs__parameter-content {
   margin-top: 8px;
   line-height: 140%;
+  overflow-wrap: anywhere;
 }
 
 .api-docs__parameter-content--parent {

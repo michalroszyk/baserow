@@ -63,6 +63,9 @@ $api-docs-nav-z-index: 3 !default;
 $api-docs-body-z-index: 2 !default;
 $api-docs-background-z-index: 1 !default;
 $api-docs-breakpoint: 1100px !default;
+$api-docs-nav-breakpoint: 768px !default;
+$collapsible-panel-breakpoint: 900px !default;
+$modal-sidebar-breakpoint: 720px !default;
 
 // file field modal variables
 $file-field-modal-head-height: 62px !default;

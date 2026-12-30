@@ -1,24 +1,30 @@
 <template>
   <div class="form-view">
-    <FormViewSidebar
-      :database="database"
-      :table="table"
-      :view="view"
-      :fields="disabledFields"
-      :enabled-fields="enabledFields"
-      :all-fields-in-table="fields"
-      :read-only="
-        readOnly ||
-        !$hasPermission(
-          'database.table.view.update_field_options',
-          view,
-          database.workspace.id
-        )
-      "
-      :store-prefix="storePrefix"
-      @ordered-fields="orderFields"
-      @refresh="$emit('refresh', $event)"
-    ></FormViewSidebar>
+    <CollapsiblePanel
+      side="left"
+      class="form-view__sidebar"
+      :label="$t('formSidebar.showFields')"
+    >
+      <FormViewSidebar
+        :database="database"
+        :table="table"
+        :view="view"
+        :fields="disabledFields"
+        :enabled-fields="enabledFields"
+        :all-fields-in-table="fields"
+        :read-only="
+          readOnly ||
+          !$hasPermission(
+            'database.table.view.update_field_options',
+            view,
+            database.workspace.id
+          )
+        "
+        :store-prefix="storePrefix"
+        @ordered-fields="orderFields"
+        @refresh="$emit('refresh', $event)"
+      ></FormViewSidebar>
+    </CollapsiblePanel>
     <FormViewPreview
       :database="database"
       :table="table"

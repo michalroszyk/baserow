@@ -2,7 +2,10 @@
   <div class="page-editor">
     <PageHeader :loading="pageLoading" />
     <div class="layout__col-2-2 page-editor__content">
-      <div :style="{ width: `calc(100% - ${panelWidth}px)` }">
+      <div
+        class="page-editor__preview"
+        :style="{ width: `calc(100% - ${panelWidth}px)` }"
+      >
         <div
           v-if="pageLoading"
           class="skeleton page-preview__wrapper"
@@ -20,12 +23,13 @@
         </div>
         <PagePreview v-else />
       </div>
-      <div
+      <CollapsiblePanel
         class="page-editor__side-panel"
         :style="{ width: `${panelWidth}px` }"
+        :label="$t('pageEditor.showElementSettings')"
       >
         <PageSidePanels />
-      </div>
+      </CollapsiblePanel>
     </div>
   </div>
 </template>

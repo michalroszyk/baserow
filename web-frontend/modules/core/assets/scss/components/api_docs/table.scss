@@ -7,6 +7,12 @@
   border-spacing: 0;
   margin: 30px 0;
 
+  // The columns can't get narrower than their words, so the table scrolls sideways.
+  @media screen and (max-width: 480px) {
+    display: block;
+    overflow-x: auto;
+  }
+
   > tbody {
     vertical-align: inherit;
   }

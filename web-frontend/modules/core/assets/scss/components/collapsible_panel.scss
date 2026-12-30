@@ -1,0 +1,115 @@
+%collapsible-panel-button {
+  @include rounded($rounded);
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid $palette-neutral-300;
+  background-color: $white;
+  color: $palette-neutral-1000;
+  font-size: 16px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $palette-neutral-50;
+    color: $palette-neutral-1200;
+  }
+}
+
+.collapsible-panel {
+  display: contents;
+}
+
+.collapsible-panel__toggle {
+  @extend %collapsible-panel-button;
+  @include elevation($elevation-low);
+
+  position: absolute;
+  top: 12px;
+  z-index: 2;
+
+  .collapsible-panel--left & {
+    left: 12px;
+  }
+
+  .collapsible-panel--right & {
+    right: 12px;
+  }
+}
+
+.collapsible-panel__close {
+  @extend %collapsible-panel-button;
+
+  border: none;
+}
+
+.collapsible-panel__backdrop {
+  display: none;
+}
+
+@media screen and (max-width: $collapsible-panel-breakpoint) {
+  // A closed panel waits next to the content and must not make the page wider.
+  :has(> .collapsible-panel) {
+    overflow-x: clip;
+  }
+
+  .collapsible-panel__toggle {
+    display: flex;
+  }
+
+  .collapsible-panel__close {
+    display: flex;
+    margin: 8px 8px 0 auto;
+    flex: 0 0 auto;
+  }
+
+  .collapsible-panel__backdrop {
+    @include absolute(0);
+
+    display: block;
+    z-index: 3;
+    background-color: rgba($palette-neutral-1300, 0.24);
+  }
+
+  // The extra class wins from the position and the width that the panel has on a wide
+  // screen.
+  .collapsible-panel .collapsible-panel__content {
+    @include elevation($elevation-high);
+
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 4;
+    width: 360px;
+    max-width: calc(100% - 32px);
+    background-color: $white;
+    overflow: hidden auto;
+    visibility: hidden;
+    transition:
+      transform 0.2s ease-out,
+      visibility 0s linear 0.2s;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .collapsible-panel--left .collapsible-panel__content {
+    left: 0;
+    transform: translateX(-100%);
+  }
+
+  .collapsible-panel--right .collapsible-panel__content {
+    right: 0;
+    transform: translateX(100%);
+  }
+
+  .collapsible-panel--open .collapsible-panel__content {
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+}

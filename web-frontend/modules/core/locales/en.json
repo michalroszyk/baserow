@@ -1123,6 +1123,7 @@
     "refresh": "Refresh page"
   },
   "dashboard": {
+    "showWidgetSettings": "Show widget settings",
     "title": "Dashboard",
     "alertTitle": "We need your help!",
     "alertText": "By sharing Baserow you are helping us to improve the product and to make it more useful for you.",
@@ -1263,6 +1264,7 @@
     "settingUserTemplatesRequireApprovalOff": "Turn off"
   },
   "formSidebar": {
+    "showFields": "Show fields",
     "fields": "Fields",
     "rowEditableBy": "Update rows via fields",
     "rowEditableByDescription": "The rows in this table can be updated using this form via the following row edit fields:",

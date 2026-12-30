@@ -1,5 +1,6 @@
 {
   "automationWorkflow": {
+    "showSettings": "Show settings",
     "title": "Workflow"
   },
   "automationWelcomeGuidedTourStep": {

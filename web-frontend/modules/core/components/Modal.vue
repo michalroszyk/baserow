@@ -24,10 +24,30 @@
       >
         <template v-if="sidebar">
           <div
+            v-if="narrowSidebarOpen"
+            class="modal__sidebar-backdrop"
+            aria-hidden="true"
+            @click="closeNarrowSidebar"
+          ></div>
+          <div
             v-if="leftSidebar"
             class="modal__box-sidebar modal__box-sidebar--left"
-            :class="{ 'modal__box-sidebar--scrollable': leftSidebarScrollable }"
+            :class="{
+              'modal__box-sidebar--scrollable': leftSidebarScrollable,
+              'modal__box-sidebar--open': narrowSidebarOpen,
+            }"
+            @click="closeNarrowSidebarAfterChoice"
+            @keyup.esc="closeNarrowSidebarOnEscape"
           >
+            <button
+              ref="sidebarClose"
+              type="button"
+              class="modal__sidebar-close"
+              :aria-label="$t('modal.collapseSidebar')"
+              @click.stop="closeNarrowSidebar"
+            >
+              <i class="iconoir-xmark" aria-hidden="true"></i>
+            </button>
             <slot name="sidebar"></slot>
           </div>
           <div
@@ -69,6 +89,24 @@
                   }"
                 ></i>
               </button>
+              <button
+                ref="sidebarToggle"
+                type="button"
+                class="modal__sidebar-toggle"
+                :aria-expanded="narrowSidebarOpen"
+                :aria-label="$t('modal.expandSidebar')"
+                :title="$t('modal.expandSidebar')"
+                @click="openNarrowSidebar"
+              >
+                <i
+                  :class="
+                    leftSidebar
+                      ? 'iconoir-sidebar-expand'
+                      : 'iconoir-sidebar-collapse'
+                  "
+                  aria-hidden="true"
+                ></i>
+              </button>
               <slot name="actions"></slot>
             </div>
           </div>
@@ -79,9 +117,23 @@
             :class="{
               'modal__box-sidebar--scrollable': rightSidebarScrollable,
               'modal__box-sidebar--collapsed': sidebarCollapsed,
+              'modal__box-sidebar--open': narrowSidebarOpen,
             }"
+            @keyup.esc="closeNarrowSidebarOnEscape"
           >
-            <slot v-if="!sidebarCollapsed" name="sidebar"></slot>
+            <button
+              ref="sidebarClose"
+              type="button"
+              class="modal__sidebar-close"
+              :aria-label="$t('modal.collapseSidebar')"
+              @click="closeNarrowSidebar"
+            >
+              <i class="iconoir-xmark" aria-hidden="true"></i>
+            </button>
+            <slot
+              v-if="!sidebarCollapsed || narrowSidebarOpen"
+              name="sidebar"
+            ></slot>
           </div>
         </template>
         <template v-if="!sidebar">
@@ -202,6 +254,9 @@ export default {
   data() {
     return {
       sidebarCollapsed: false,
+      // On a narrow screen the sidebar is behind a button and covers the content when
+      // it's open. It's ignored by the styles of a wide screen.
+      narrowSidebarOpen: false,
     }
   },
   computed: {
@@ -212,6 +267,28 @@ export default {
   methods: {
     collapseSidebar() {
       this.sidebarCollapsed = !this.sidebarCollapsed
+    },
+    async openNarrowSidebar() {
+      this.narrowSidebarOpen = true
+      await this.$nextTick()
+      this.$refs.sidebarClose.focus()
+    },
+    async closeNarrowSidebar() {
+      this.narrowSidebarOpen = false
+      await this.$nextTick()
+      this.$refs.sidebarToggle?.focus()
+    },
+    closeNarrowSidebarAfterChoice(event) {
+      if (this.narrowSidebarOpen && event.target.closest('a, button')) {
+        this.closeNarrowSidebar()
+      }
+    },
+    /** The first Escape closes the sidebar, and the next one closes the modal. */
+    closeNarrowSidebarOnEscape(event) {
+      if (this.narrowSidebarOpen) {
+        event.stopPropagation()
+        this.closeNarrowSidebar()
+      }
     },
   },
 }

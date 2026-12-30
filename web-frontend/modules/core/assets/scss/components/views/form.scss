@@ -11,6 +11,12 @@
   overflow: auto;
   display: flex;
   flex-direction: column;
+}
+
+.form-view__sidebar-inner {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
   justify-content: space-between;
 }
 
@@ -151,6 +157,11 @@
 
   overflow: auto;
   padding: 30px;
+
+  @media screen and (max-width: $collapsible-panel-breakpoint) {
+    left: 0;
+    padding: 56px 16px 16px;
+  }
 }
 
 // This container is needed to mimic the way the tool works. This is needed so that the

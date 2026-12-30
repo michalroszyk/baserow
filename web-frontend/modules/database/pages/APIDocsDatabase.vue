@@ -1,6 +1,19 @@
 <template>
-  <div ref="api-docs" class="api-docs">
+  <div ref="api-docs" class="api-docs" @keydown.esc="closeNav">
     <div ref="header" class="api-docs__header">
+      <button
+        ref="navToggle"
+        type="button"
+        class="api-docs__nav-toggle"
+        :aria-expanded="navOpen"
+        :aria-label="$t(navOpen ? 'apiDocs.hideMenu' : 'apiDocs.showMenu')"
+        @click="navOpen = !navOpen"
+      >
+        <i
+          :class="navOpen ? 'iconoir-xmark' : 'iconoir-sidebar-expand'"
+          aria-hidden="true"
+        ></i>
+      </button>
       <nuxt-link :to="{ name: 'index' }" class="api-docs__logo">
         <Logo />
       </nuxt-link>
@@ -47,11 +60,19 @@
         </nuxt-link>
       </div>
     </div>
+    <div
+      v-if="navOpen"
+      class="api-docs__nav-backdrop"
+      aria-hidden="true"
+      @click="navOpen = false"
+    ></div>
     <APIDocsMenu
+      :class="{ 'api-docs__nav--open': navOpen }"
       :database="database"
       :navigate="navigate"
       :nav-active="navActive"
       :password-fields="passwordFields"
+      @click="closeNavAfterChoice"
     />
     <div class="api-docs__body">
       <APIDocsIntro :database="database" />
@@ -300,6 +321,9 @@ const exampleData = ref({
 
 const navActive = ref('')
 const databasesOpen = ref(false)
+// On a narrow screen the menu is behind a button.
+const navOpen = ref(false)
+const navToggle = ref(null)
 
 const userFieldNamesParam = computed(() => {
   return exampleData.value.userFieldNames ? '?user_field_names=true' : ''
@@ -364,6 +388,18 @@ onBeforeUnmount(() => {
 })
 
 /** methods **/
+function closeNav() {
+  if (navOpen.value) {
+    navOpen.value = false
+    navToggle.value?.focus()
+  }
+}
+
+function closeNavAfterChoice(event) {
+  if (event.target.closest('a')) {
+    closeNav()
+  }
+}
 
 const populateField = (field) => {
   const fieldType = $registry.get('field', field.type)

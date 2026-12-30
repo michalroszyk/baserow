@@ -1,5 +1,5 @@
 <template>
-  <div class="form-view__sidebar">
+  <div class="form-view__sidebar-inner">
     <div class="form-view__sidebar-fields">
       <div class="form-view__sidebar-fields-head">
         <div class="form-view__sidebar-fields-title">

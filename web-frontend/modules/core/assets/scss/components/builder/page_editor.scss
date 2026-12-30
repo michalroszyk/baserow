@@ -2,6 +2,12 @@
   display: flex;
 }
 
+.page-editor__preview {
+  @media screen and (max-width: $collapsible-panel-breakpoint) {
+    width: 100% !important;
+  }
+}
+
 .page-editor__side-panel {
   flex: 1;
   border-left: 1px solid $color-neutral-200;

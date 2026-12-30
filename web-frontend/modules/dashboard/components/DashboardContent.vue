@@ -1,10 +1,10 @@
 <template>
   <div>
-    <div class="layout__col-2-2 dashboard-app__layout">
-      <div
-        class="dashboard-app__layout-scrollable"
-        :style="{ width: `calc(100% - ${sidebarWidth}px)` }"
-      >
+    <div
+      class="layout__col-2-2 dashboard-app__layout"
+      :style="{ '--dashboard-sidebar-width': `${sidebarWidth}px` }"
+    >
+      <div class="dashboard-app__layout-scrollable">
         <div
           class="dashboard-app__content"
           :class="{
@@ -31,12 +31,14 @@
           </template>
         </div>
       </div>
-      <DashboardSidebar
+      <CollapsiblePanel
         v-if="isEditMode && !loading"
-        :dashboard="dashboard"
-        :store-prefix="storePrefix"
+        class="dashboard-app__sidebar"
+        :label="$t('dashboard.showWidgetSettings')"
         :style="{ width: `${sidebarWidth}px` }"
-      />
+      >
+        <DashboardSidebar :dashboard="dashboard" :store-prefix="storePrefix" />
+      </CollapsiblePanel>
     </div>
   </div>
 </template>

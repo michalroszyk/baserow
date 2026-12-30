@@ -1,0 +1,9 @@
+{
+    "type": "feature",
+    "message": "Side panels of forms, dashboards, the application builder, automations, settings and the API docs collapse behind a button on narrow screens and at high zoom levels.",
+    "issue_origin": "github",
+    "issue_number": 7213,
+    "domain": "core",
+    "bullet_points": [],
+    "created_at": "2026-12-30"
+}
