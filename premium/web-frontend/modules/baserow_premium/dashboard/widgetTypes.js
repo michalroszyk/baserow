@@ -16,6 +16,10 @@ export class ChartWidgetType extends DataSourceWidgetType {
     return 'chart'
   }
 
+  get canShowAsTable() {
+    return true
+  }
+
   get initialGridSize() {
     return { width: 6, height: 9 }
   }

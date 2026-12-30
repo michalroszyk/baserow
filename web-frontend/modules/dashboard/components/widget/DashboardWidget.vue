@@ -56,10 +56,24 @@
             <i class="iconoir-warning-circle" aria-hidden="true"></i>
           </span>
         </div>
-        <div v-if="widget.description" class="widget__header-description">
+        <div
+          v-if="widget.description"
+          :id="descriptionId"
+          class="widget__header-description"
+        >
           {{ widget.description }}
         </div>
       </div>
+      <ButtonText
+        v-if="canShowAsTable"
+        class="dashboard-widget__table-toggle"
+        type="secondary"
+        size="small"
+        :icon="showAsTable ? 'iconoir-stats-up-square' : 'iconoir-table-rows'"
+        @click.stop="showAsTable = !showAsTable"
+      >
+        {{ $t(showAsTable ? 'widget.showAsChart' : 'widget.showAsTable') }}
+      </ButtonText>
       <MoveButtons
         v-if="isEditMode && moveDirections.length > 0"
         class="dashboard-widget__move"
@@ -88,6 +102,7 @@
       :widget="widget"
       :store-prefix="storePrefix"
       :loading="isInitialLoading"
+      v-bind="tableProps"
       :class="{ 'dashboard-widget__content--locked': areControlsLocked }"
     >
       <template v-if="!widgetType.hasCard && isEditMode" #actions>
@@ -150,7 +165,33 @@ export default {
     },
   },
   emits: ['delete-widget', 'move-widget', 'resize-widget'],
+  data() {
+    return {
+      showAsTable: false,
+    }
+  },
   computed: {
+    descriptionId() {
+      return `dashboard-widget-description-${this.widget.id}`
+    },
+    /** Not while editing, because a click on the widget then selects it. */
+    canShowAsTable() {
+      return (
+        this.widgetType.canShowAsTable &&
+        !this.isEditMode &&
+        !this.isMisconfigured
+      )
+    },
+    tableProps() {
+      return this.widgetType.canShowAsTable
+        ? {
+            showAsTable: this.showAsTable && !this.isEditMode,
+            descriptionId: this.widget.description
+              ? this.descriptionId
+              : undefined,
+          }
+        : {}
+    },
     isSelected() {
       return this.selectedWidgetId === this.widget.id && this.isEditMode
     },

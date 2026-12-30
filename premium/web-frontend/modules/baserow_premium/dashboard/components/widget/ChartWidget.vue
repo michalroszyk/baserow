@@ -1,7 +1,14 @@
 <template>
   <div class="dashboard-chart-widget">
     <template v-if="!isDataLoading">
+      <ChartTable
+        v-if="showAsTable"
+        :data="chartData"
+        :title="widget.title"
+        :description-id="descriptionId"
+      />
       <div
+        v-else
         class="dashboard-chart-widget__content widget__content"
         :class="{ 'loading-spinner': isChartLoading }"
       >
@@ -15,6 +22,8 @@
             v-if="chartReady"
             :key="dataSource?.id"
             :data="chartData"
+            :title="widget.title"
+            :description-id="descriptionId"
             @rendered="chartRendered = true"
           >
           </Chart>
@@ -26,11 +35,12 @@
 
 <script>
 import Chart from '@baserow_premium/components/Chart'
+import ChartTable from '@baserow_premium/components/ChartTable'
 import { getDashboardChartData } from '@baserow_premium/dashboard/chartData'
 
 export default {
   name: 'ChartWidget',
-  components: { Chart },
+  components: { Chart, ChartTable },
   data() {
     return {
       chartRendered: false,
@@ -50,6 +60,17 @@ export default {
       type: Boolean,
       required: false,
       default: false,
+    },
+    showAsTable: {
+      type: Boolean,
+      required: false,
+      default: false,
+    },
+    /** The id of the element with the description of the widget. */
+    descriptionId: {
+      type: String,
+      required: false,
+      default: undefined,
     },
   },
   computed: {
@@ -83,6 +104,10 @@ export default {
     },
   },
   watch: {
+    // The chart is rendered again when going back to it.
+    showAsTable() {
+      this.chartRendered = false
+    },
     'dataSource.id'() {
       this.chartRendered = false
     },

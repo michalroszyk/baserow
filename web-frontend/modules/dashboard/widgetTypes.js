@@ -111,6 +111,14 @@ export class WidgetType extends Registerable {
     return null
   }
 
+  /**
+   * Whether the data of the widget can also be shown as a table. The component of the
+   * widget then gets a `showAsTable` property.
+   */
+  get canShowAsTable() {
+    return false
+  }
+
   get isDisplayWidget() {
     return false
   }

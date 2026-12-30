@@ -1,0 +1,9 @@
+{
+    "type": "feature",
+    "message": "Dashboard charts can be shown as a table, and screen readers get the name and description of the chart.",
+    "issue_origin": "github",
+    "issue_number": 7213,
+    "domain": "dashboard",
+    "bullet_points": [],
+    "created_at": "2026-12-30"
+}

@@ -201,4 +201,12 @@ describe('Chart', () => {
 
     expect(resizeObserver.disconnect).toHaveBeenCalledTimes(1)
   })
+
+  test('describes the chart for a screen reader', async () => {
+    await wrapper.setProps({ title: 'Products', descriptionId: 'description' })
+
+    const canvas = wrapper.find('canvas')
+    expect(canvas.attributes('aria-label')).toBe('Products')
+    expect(canvas.attributes('aria-describedby')).toBe('description')
+  })
 })

@@ -389,6 +389,7 @@
     "export": "Export"
   },
   "chart": {
+    "value": "Value",
     "true": "true",
     "false": "false",
     "other": "Other",

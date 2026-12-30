@@ -7,6 +7,8 @@
         ref="chart"
         :options="chartOptions"
         :data="data"
+        :aria-label="title"
+        :aria-describedby="descriptionId"
         class="chart"
       />
     </div>
@@ -73,6 +75,17 @@ export default {
       type: Object,
       required: false,
       default: null,
+    },
+    /** The name of the chart for a screen reader. */
+    title: {
+      type: String,
+      required: false,
+      default: undefined,
+    },
+    descriptionId: {
+      type: String,
+      required: false,
+      default: undefined,
     },
   },
   emits: ['rendered'],

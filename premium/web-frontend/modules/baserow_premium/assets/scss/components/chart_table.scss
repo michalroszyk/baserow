@@ -1,0 +1,45 @@
+// The same header and lines as the other tables, see `data_table.scss`, with smaller rows.
+.chart-table {
+  flex: 0 1 auto;
+  min-height: 0;
+  margin-bottom: 16px;
+  overflow: auto;
+  border-bottom: 1px solid $palette-neutral-200;
+}
+
+.chart-table__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.chart-table__cell {
+  padding: 6px 24px;
+  text-align: left;
+  font-weight: 500;
+  color: $palette-neutral-1200;
+
+  thead & {
+    position: sticky;
+    top: 0;
+    background-color: $palette-neutral-25;
+    border-bottom: 1px solid $palette-neutral-200;
+    color: $palette-neutral-900;
+    font-size: 12px;
+  }
+
+  tbody tr + tr & {
+    border-top: 1px solid $palette-neutral-200;
+  }
+}
+
+.chart-table__cell--label {
+  font-weight: 400;
+}
+
+.chart-table__cell--value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
