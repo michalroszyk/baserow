@@ -9,6 +9,8 @@ import InputThemeConfigBlock from '@baserow/modules/builder/components/theme/Inp
 import TableThemeConfigBlock from '@baserow/modules/builder/components/theme/TableThemeConfigBlock'
 import { FONT_WEIGHTS } from '@baserow/modules/builder/fontWeights'
 import {
+  contrastRatio,
+  isValidHexColor,
   resolveColor,
   colorRecommendation,
   colorContrast,
@@ -19,6 +21,9 @@ import {
   BACKGROUND_MODES,
 } from '@baserow/modules/builder/enums'
 import get from 'lodash/get'
+
+// What WCAG 2.2 AA asks for text of a normal size.
+const MINIMUM_TEXT_CONTRAST = 4.5
 
 /**
  * Helper class to construct easily style objects.
@@ -111,6 +116,38 @@ export class ThemeConfigBlockType extends Registerable {
    */
   getColorVariables(theme) {
     return []
+  }
+
+  /**
+   * The colors of a text and what is behind it, to check whether the text is readable.
+   *
+   * @param {Object} theme the theme object that contains the value definitions.
+   * @returns {Array} objects with the `name` of the text, its `color` and `background`.
+   */
+  getTextColors(theme) {
+    return []
+  }
+
+  /**
+   * The texts of this block that have less contrast than WCAG recommends for normal
+   * text. This only informs, every color can be used.
+   */
+  getContrastHints(theme, colorVariables) {
+    return this.getTextColors(theme)
+      .map(({ name, color, background }) => ({
+        name,
+        colors: [color, background].map((c) => resolveColor(c, colorVariables)),
+      }))
+      .filter(({ colors }) => colors.every(isValidHexColor))
+      .map(({ name, colors }) => ({ name, ratio: contrastRatio(...colors) }))
+      .filter(({ ratio }) => ratio < MINIMUM_TEXT_CONTRAST)
+      .map(({ name, ratio }) =>
+        this.app.$i18n.t('themeConfigBlockType.contrastHint', {
+          name,
+          // Rounded down, so that 4.49 doesn't look like it is enough.
+          ratio: Math.floor(ratio * 10) / 10,
+        })
+      )
   }
 
   /**
@@ -342,6 +379,22 @@ export class TypographyThemeConfigBlockType extends ThemeConfigBlockType {
     return style.toObject()
   }
 
+  getTextColors(theme) {
+    const background = theme.page_background_color
+    return [
+      {
+        name: this.app.$i18n.t('themeConfigBlockType.bodyText'),
+        color: theme.body_text_color,
+        background,
+      },
+      ...[1, 2, 3, 4, 5, 6].map((level) => ({
+        name: this.app.$i18n.t('themeConfigBlockType.headingText', { level }),
+        color: theme[`heading_${level}_text_color`],
+        background,
+      })),
+    ]
+  }
+
   get component() {
     return TypographyThemeConfigBlock
   }
@@ -398,6 +451,21 @@ export class ButtonThemeConfigBlockType extends ThemeConfigBlockType {
     style.addPixelValueIfExists(theme, `button_horizontal_padding`)
     style.addPixelValueIfExists(theme, `button_vertical_padding`)
     return style.toObject()
+  }
+
+  getTextColors(theme) {
+    return [
+      {
+        name: this.app.$i18n.t('themeConfigBlockType.buttonText'),
+        color: theme.button_text_color,
+        background: theme.button_background_color,
+      },
+      {
+        name: this.app.$i18n.t('themeConfigBlockType.buttonHoverText'),
+        color: theme.button_hover_text_color,
+        background: theme.button_hover_background_color,
+      },
+    ]
   }
 
   get component() {
@@ -534,6 +602,16 @@ export class LinkThemeConfigBlockType extends ThemeConfigBlockType {
     style.addPixelValueIfExists(theme, `link_font_size`)
     style.addFontWeightIfExists(theme, `link_font_weight`)
     return style.toObject()
+  }
+
+  getTextColors(theme) {
+    return [
+      {
+        name: this.app.$i18n.t('themeConfigBlockType.linkText'),
+        color: theme.link_text_color,
+        background: theme.page_background_color,
+      },
+    ]
   }
 
   get component() {

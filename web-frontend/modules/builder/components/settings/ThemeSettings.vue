@@ -9,6 +9,25 @@
           :title="themeConfigBlock.label"
         >
           <div class="padding-top-2">
+            <Alert
+              v-if="getContrastHints(themeConfigBlock).length > 0"
+              type="info-neutral"
+              class="accessibility-hint margin-bottom-2"
+            >
+              <template #title>{{
+                $t('themeConfigBlockType.contrastHintTitle')
+              }}</template>
+              <p
+                v-for="hint in getContrastHints(themeConfigBlock)"
+                :key="hint"
+                class="theme-settings__hint"
+              >
+                {{ hint }}
+              </p>
+              <p class="theme-settings__hint">
+                {{ $t('themeConfigBlockType.contrastHintRecommendation') }}
+              </p>
+            </Alert>
             <ThemeConfigBlock
               ref="themeConfigBlocks"
               :default-values="builder.theme"
@@ -26,6 +45,7 @@
 import ThemeProvider from '@baserow/modules/builder/components/theme/ThemeProvider'
 import ThemeConfigBlock from '@baserow/modules/builder/components/theme/ThemeConfigBlock'
 
+import { ThemeConfigBlockType } from '@baserow/modules/builder/themeConfigBlockTypes'
 import { mapActions } from 'vuex'
 import { notifyIf } from '@baserow/modules/core/utils/error'
 import _ from 'lodash'
@@ -46,8 +66,20 @@ export default {
     themeConfigBlocks() {
       return this.$registry.getOrderedList('themeConfigBlock')
     },
+    colorVariables() {
+      return ThemeConfigBlockType.getAllColorVariables(
+        this.themeConfigBlocks,
+        this.builder.theme
+      )
+    },
   },
   methods: {
+    getContrastHints(themeConfigBlock) {
+      return themeConfigBlock.getContrastHints(
+        this.builder.theme,
+        this.colorVariables
+      )
+    },
     ...mapActions({
       setThemeProperty: 'theme/setProperty',
     }),

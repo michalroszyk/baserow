@@ -364,17 +364,35 @@ export const colorRecommendation = (hexColor) => {
 }
 
 /**
+ * @param {string} hexColor The hex string of the color, transparency is ignored.
+ * @returns {number} The relative luminance as WCAG defines it, between 0 and 1.
+ */
+export const relativeLuminance = (hexColor) => {
+  const { r, g, b } = convertHexToRgb(hexColor)
+  return (
+    0.2126 * linearizeRgbChannel(r) +
+    0.7152 * linearizeRgbChannel(g) +
+    0.0722 * linearizeRgbChannel(b)
+  )
+}
+
+/**
  * @param {string} hexColor The hex string of the color.
  * @returns {string} `#000000` or `#ffffff`, whichever text reads better on it.
  */
 export const readableTextColor = (hexColor) => {
-  const { r, g, b } = convertHexToRgb(hexColor)
-  const luminance =
-    0.2126 * linearizeRgbChannel(r) +
-    0.7152 * linearizeRgbChannel(g) +
-    0.0722 * linearizeRgbChannel(b)
+  const luminance = relativeLuminance(hexColor)
   // Where the contrast with black and with white is the same.
   return luminance > 0.179 ? '#000000' : '#ffffff'
+}
+
+/**
+ * @returns {number} The WCAG contrast ratio of two hex colors, between 1 and 21.
+ */
+export const contrastRatio = (hexColorA, hexColorB) => {
+  const a = relativeLuminance(hexColorA)
+  const b = relativeLuminance(hexColorB)
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
 }
 
 /**

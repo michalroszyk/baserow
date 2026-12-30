@@ -4,3 +4,11 @@
   padding-top: 10px;
   padding-bottom: 10px;
 }
+
+.theme-settings__hint {
+  margin: 0;
+
+  & + & {
+    margin-top: 4px;
+  }
+}

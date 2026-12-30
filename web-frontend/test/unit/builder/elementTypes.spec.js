@@ -33,6 +33,48 @@ describe('elementTypes tests', () => {
   beforeAll(() => {
     testApp = useNuxtApp()
   })
+  describe('accessibility hints', () => {
+    const hint = (type, element, headings = []) => {
+      const elementType = testApp.$registry.get('element', type)
+      const app = {
+        $i18n: { t: (key) => key },
+        $store: {
+          getters: {
+            'page/getById': () => ({}),
+            'element/getElementsOrdered': () => headings,
+          },
+        },
+      }
+      return elementType.getAccessibilityHint.call(
+        { app, getType: () => type },
+        element,
+        { builder: {} }
+      )
+    }
+
+    test('an image without an alternative text has a hint', () => {
+      expect(hint('image', { alt_text: { formula: '' } })).toEqual({
+        title: 'elementType.hintAltTextTitle',
+        message: 'elementType.hintAltText',
+      })
+      expect(hint('image', { alt_text: { formula: "'A cow'" } })).toBeNull()
+    })
+
+    test('a heading that skips a level has a hint', () => {
+      const headings = [
+        { id: 1, type: 'heading', level: 2 },
+        { id: 2, type: 'heading', level: 4 },
+        { id: 3, type: 'heading', level: 1 },
+      ]
+      expect(hint('heading', headings[0], headings)).toBeNull()
+      expect(hint('heading', headings[1], headings)).toEqual({
+        title: 'elementType.hintHeadingLevelTitle',
+        message: 'elementType.hintHeadingLevel',
+      })
+      expect(hint('heading', headings[2], headings)).toBeNull()
+    })
+  })
+
   const contextBlankParam = { page: { parameters: { id: '' } } }
 
   const misconfiguredOpenPageWorkflowActionPage = {

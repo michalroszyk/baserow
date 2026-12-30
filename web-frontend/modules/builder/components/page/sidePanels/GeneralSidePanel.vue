@@ -8,6 +8,14 @@
       <template #title>{{ $t('elementForms.formValidationTitle') }}</template>
       {{ $t('elementForms.formValidationHint') }}
     </Alert>
+    <Alert
+      v-if="elementFormVisible && accessibilityHint"
+      type="info-neutral"
+      class="accessibility-hint margin-top-1 margin-bottom-2"
+    >
+      <template #title>{{ accessibilityHint.title }}</template>
+      {{ accessibilityHint.message }}
+    </Alert>
     <component
       :is="elementType.generalFormComponent"
       v-if="elementFormVisible"
@@ -67,6 +75,14 @@ export default {
         onStylesChanged: null,
       },
     }
+  },
+  computed: {
+    accessibilityHint() {
+      return this.elementType.getAccessibilityHint(
+        this.element,
+        this.applicationContext
+      )
+    },
   },
   created() {
     // Reset the form when the *same* element's realtime version advances (an

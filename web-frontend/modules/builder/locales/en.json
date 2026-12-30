@@ -122,6 +122,10 @@
     "noElements": "No elements found"
   },
   "elementType": {
+    "hintAltTextTitle": "No alternative text",
+    "hintAltText": "A screen reader skips this image. If it says something the text doesn’t, describe it in the alternative text field.",
+    "hintHeadingLevelTitle": "Skipped heading level",
+    "hintHeadingLevel": "The heading before this one is level {previous}. With level {next} here, the page is easier to follow with a screen reader.",
     "heading": "Heading",
     "headingDescription": "Page heading title",
     "text": "Text",
@@ -559,6 +563,7 @@
     "numericName": "Numeric"
   },
   "pageEditor": {
+    "showElementSettings": "Show element settings",
     "title": "Application Builder",
     "pageNotFound": "Page not found"
   },
@@ -652,6 +657,14 @@
     "borderRadiusLabel": "Border"
   },
   "themeConfigBlockType": {
+    "contrastHintTitle": "Low contrast",
+    "contrastHint": "{name} has a contrast of {ratio}:1.",
+    "contrastHintRecommendation": "With 4.5:1 or more, text is easier to read for everyone.",
+    "bodyText": "The body text",
+    "headingText": "Heading {level}",
+    "buttonText": "The button text",
+    "buttonHoverText": "The button text on hover",
+    "linkText": "The link text",
     "color": "Colors",
     "page": "Page",
     "typography": "Typography",

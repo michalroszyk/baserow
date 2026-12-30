@@ -477,6 +477,17 @@ export class ElementType extends Registerable {
   }
 
   /**
+   * A hint that makes the element easier to use for everyone, for example with a screen
+   * reader. It only informs, so it doesn't mark the element as in error and it never
+   * blocks publishing.
+   *
+   * @returns {{title: string, message: string}|null} The hint, if there is one.
+   */
+  getAccessibilityHint(element, applicationContext) {
+    return null
+  }
+
+  /**
    * Returns the reason why the element configuration is invalid.
    * @param {object} param An object containing the workspace, page, element, and builder
    * @returns A string that represent the current error.
@@ -1717,6 +1728,32 @@ export class HeadingElementType extends ElementType {
     return super.getErrorMessage(element, applicationContext)
   }
 
+  /**
+   * Someone who uses a screen reader goes through the page by its headings, so a level
+   * that is skipped looks like a part of the page is missing.
+   */
+  getAccessibilityHint(element, { builder }) {
+    const page = this.app.$store.getters['page/getById'](
+      builder,
+      element.page_id
+    )
+    const headings = this.app.$store.getters['element/getElementsOrdered'](
+      page
+    ).filter(({ type }) => type === this.getType())
+    const index = headings.findIndex(({ id }) => id === element.id)
+    const previous = headings[index - 1]
+    if (previous && element.level > previous.level + 1) {
+      return {
+        title: this.app.$i18n.t('elementType.hintHeadingLevelTitle'),
+        message: this.app.$i18n.t('elementType.hintHeadingLevel', {
+          previous: previous.level,
+          next: previous.level + 1,
+        }),
+      }
+    }
+    return null
+  }
+
   getDisplayName(element, applicationContext) {
     const resolvedName = ensureString(
       this.resolveFormula(element.value, applicationContext)
@@ -1925,6 +1962,16 @@ export class ImageElementType extends ElementType {
       return this.app.$i18n.t('elementType.errorImageUrlMissing')
     }
     return super.getErrorMessage(element, applicationContext)
+  }
+
+  getAccessibilityHint(element) {
+    if (element.alt_text?.formula) {
+      return null
+    }
+    return {
+      title: this.app.$i18n.t('elementType.hintAltTextTitle'),
+      message: this.app.$i18n.t('elementType.hintAltText'),
+    }
   }
 
   getDisplayName(element, applicationContext) {

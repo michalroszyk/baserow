@@ -3,9 +3,18 @@ import {
   colorRecommendation,
   conversionsMap,
   colorContrast,
+  contrastRatio,
 } from '@baserow/modules/core/utils/colors'
 
 describe('colorUtils', () => {
+  test('contrastRatio', () => {
+    expect(contrastRatio('#000000', '#ffffff')).toBe(21)
+    expect(contrastRatio('#ffffff', '#ffffffff')).toBe(1)
+    // The order of the colors doesn't matter.
+    expect(contrastRatio('#5190ef', '#ffffff')).toBeCloseTo(3.19, 2)
+    expect(contrastRatio('#ffffff', '#5190ef')).toBeCloseTo(3.19, 2)
+  })
+
   test('resolve', () => {
     expect(resolveColor('#00000000', [])).toBe('#00000000')
     expect(resolveColor('test', [])).toBe('test')
