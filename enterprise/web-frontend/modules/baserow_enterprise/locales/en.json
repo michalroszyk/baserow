@@ -696,6 +696,7 @@
     "stop": "Stop generation"
   },
   "assistant": {
+    "shortcut": "Open or close Kuma",
     "statusThinking": "Thinking...",
     "statusAnswering": "Answering...",
     "runLimitReached": "Kuma is already answering as many of your messages as it can. Send this one when one of them is done.",

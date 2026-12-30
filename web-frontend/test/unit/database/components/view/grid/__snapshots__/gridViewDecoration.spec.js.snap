@@ -2,7 +2,10 @@
 
 exports[`GridView component with decoration > Default component with first_cell decoration 1`] = `
 <div
+  aria-label="gridView.keyboardLabel"
   class="grid-view grid-view--row-height-small"
+  role="group"
+  tabindex="0"
 >
   <div
     class="scrollbars"
@@ -102,9 +105,44 @@ exports[`GridView component with decoration > Default component with first_cell 
                       2
                     </div>
                   </div>
-                  <div
-                    class="grid-view__row-drag"
-                  />
+                  <span
+                    class="move-buttons grid-view__row-move"
+                  >
+                    
+                    <div
+                      class="grid-view__row-drag"
+                    />
+                    
+                    
+                    <button
+                      aria-label="moveButtons.upName"
+                      class="move-buttons__button move-buttons__button--up"
+                      data-direction="up"
+                      disabled=""
+                      tabindex="-1"
+                      title="moveButtons.up"
+                      type="button"
+                    >
+                      <i
+                        aria-hidden="true"
+                        class="iconoir-nav-arrow-up"
+                      />
+                    </button>
+                    <button
+                      aria-label="moveButtons.downName"
+                      class="move-buttons__button move-buttons__button--down"
+                      data-direction="down"
+                      tabindex="-1"
+                      title="moveButtons.down"
+                      type="button"
+                    >
+                      <i
+                        aria-hidden="true"
+                        class="iconoir-nav-arrow-down"
+                      />
+                    </button>
+                    
+                  </span>
                   <a
                     class="grid-view__row-more"
                     row="[object Object]"
@@ -549,7 +587,10 @@ exports[`GridView component with decoration > Default component with first_cell 
 
 exports[`GridView component with decoration > Default component with row wrapper decoration 1`] = `
 <div
+  aria-label="gridView.keyboardLabel"
   class="grid-view grid-view--row-height-small"
+  role="group"
+  tabindex="0"
 >
   <div
     class="scrollbars"
@@ -656,9 +697,44 @@ exports[`GridView component with decoration > Default component with row wrapper
                           2
                         </div>
                       </div>
-                      <div
-                        class="grid-view__row-drag"
-                      />
+                      <span
+                        class="move-buttons grid-view__row-move"
+                      >
+                        
+                        <div
+                          class="grid-view__row-drag"
+                        />
+                        
+                        
+                        <button
+                          aria-label="moveButtons.upName"
+                          class="move-buttons__button move-buttons__button--up"
+                          data-direction="up"
+                          disabled=""
+                          tabindex="-1"
+                          title="moveButtons.up"
+                          type="button"
+                        >
+                          <i
+                            aria-hidden="true"
+                            class="iconoir-nav-arrow-up"
+                          />
+                        </button>
+                        <button
+                          aria-label="moveButtons.downName"
+                          class="move-buttons__button move-buttons__button--down"
+                          data-direction="down"
+                          tabindex="-1"
+                          title="moveButtons.down"
+                          type="button"
+                        >
+                          <i
+                            aria-hidden="true"
+                            class="iconoir-nav-arrow-down"
+                          />
+                        </button>
+                        
+                      </span>
                       <a
                         class="grid-view__row-more"
                         row="[object Object]"
@@ -1106,7 +1182,10 @@ exports[`GridView component with decoration > Default component with row wrapper
 
 exports[`GridView component with decoration > Default component with unavailable decoration 1`] = `
 <div
+  aria-label="gridView.keyboardLabel"
   class="grid-view grid-view--row-height-small"
+  role="group"
+  tabindex="0"
 >
   <div
     class="scrollbars"
@@ -1206,9 +1285,44 @@ exports[`GridView component with decoration > Default component with unavailable
                       2
                     </div>
                   </div>
-                  <div
-                    class="grid-view__row-drag"
-                  />
+                  <span
+                    class="move-buttons grid-view__row-move"
+                  >
+                    
+                    <div
+                      class="grid-view__row-drag"
+                    />
+                    
+                    
+                    <button
+                      aria-label="moveButtons.upName"
+                      class="move-buttons__button move-buttons__button--up"
+                      data-direction="up"
+                      disabled=""
+                      tabindex="-1"
+                      title="moveButtons.up"
+                      type="button"
+                    >
+                      <i
+                        aria-hidden="true"
+                        class="iconoir-nav-arrow-up"
+                      />
+                    </button>
+                    <button
+                      aria-label="moveButtons.downName"
+                      class="move-buttons__button move-buttons__button--down"
+                      data-direction="down"
+                      tabindex="-1"
+                      title="moveButtons.down"
+                      type="button"
+                    >
+                      <i
+                        aria-hidden="true"
+                        class="iconoir-nav-arrow-down"
+                      />
+                    </button>
+                    
+                  </span>
                   <a
                     class="grid-view__row-more"
                     row="[object Object]"

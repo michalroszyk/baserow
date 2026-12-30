@@ -915,13 +915,26 @@
   }
 }
 
-.grid-view__row-drag {
-  @include absolute(9px, auto, 0, 2px);
+.grid-view__row-move {
+  @include absolute(9px, auto, auto, 0);
 
-  width: 16px;
-  height: 16px;
-  cursor: grab;
   display: none;
+
+  .move-buttons__button {
+    height: 9px;
+  }
+
+  .grid-view__row--hover & {
+    display: flex;
+  }
+}
+
+.grid-view__row-drag {
+  position: relative;
+  width: 11px;
+  height: 16px;
+  margin: 0 2px;
+  cursor: grab;
 
   &::before {
     @include absolute(0);
@@ -934,10 +947,6 @@
     );
     background-size: 5px 5px;
     background-repeat: repeat;
-  }
-
-  .grid-view__row--hover & {
-    display: block;
   }
 }
 
@@ -990,6 +999,21 @@
   flex-shrink: 0;
   white-space: nowrap;
   overflow: hidden;
+}
+
+// The selected cell already shows where the focus is.
+.grid-view:focus-visible {
+  outline: none;
+
+  // Inside of the table and over the cells, because an outline would be cut off.
+  &:not(:has(.grid-view__cell.active))::after {
+    @include absolute(0);
+
+    content: '';
+    z-index: 10;
+    border: 2px solid $palette-neutral-1300;
+    pointer-events: none;
+  }
 }
 
 .grid-view__row-more {

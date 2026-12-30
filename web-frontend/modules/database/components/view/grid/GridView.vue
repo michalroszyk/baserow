@@ -3,12 +3,16 @@
     ref="gridView"
     v-scroll="scroll"
     class="grid-view"
+    tabindex="0"
+    role="group"
+    :aria-label="$t('gridView.keyboardLabel', { name: view.name })"
     :class="[
       {
         'grid-view--disable-selection': isMultiSelectActive,
       },
       'grid-view--row-height-' + view.row_height_size,
     ]"
+    @focus.self="selectCellOnFocus"
   >
     <Scrollbars
       ref="scrollbars"
@@ -363,6 +367,7 @@ import {
 } from '@baserow/modules/database/utils/view'
 import { filterGridViewVisibleFieldsFunction } from '@baserow/modules/database/components/view/grid/utils'
 import viewHelpers from '@baserow/modules/database/mixins/viewHelpers'
+import { announce } from '@baserow/modules/core/utils/announce'
 import { isElement } from '@baserow/modules/core/utils/dom'
 import viewDecoration from '@baserow/modules/database/mixins/viewDecoration'
 import { populateRow } from '@baserow/modules/database/store/view/grid'
@@ -780,6 +785,7 @@ export default {
   mounted() {
     this.resizeObserver = new ResizeObserver(this.onWindowResize)
     this.resizeObserver.observe(this.$refs.gridView)
+    window.addEventListener('keydown', this.keyDownCaptureEvent, true)
     window.addEventListener('keydown', this.keyDownEvent)
     window.addEventListener('copy', this.copySelection)
     window.addEventListener('paste', this.pasteFromMultipleCellSelection)
@@ -824,6 +830,7 @@ export default {
       this.resizeObserver.disconnect()
       this.resizeObserver = null
     }
+    window.removeEventListener('keydown', this.keyDownCaptureEvent, true)
     window.removeEventListener('keydown', this.keyDownEvent)
     window.removeEventListener('copy', this.copySelection)
     window.removeEventListener('paste', this.pasteFromMultipleCellSelection)
@@ -1647,6 +1654,7 @@ export default {
 
       this.scrollToGroupByRowIfNeeded(nextRowId, field)
       this._emitPresenceCellFocus(nextRowId, nextFieldId)
+      this.announceCell(nextRowId, nextFieldId)
     },
     /**
      * The group-by canvas only renders rows inside the viewport, so a cell selected
@@ -1808,8 +1816,123 @@ export default {
         )
       }
     },
+    /**
+     * With the keyboard, Tab goes from the page into the table. The first cell is
+     * selected then, and from there the arrow keys work.
+     */
+    selectCellOnFocus() {
+      const grid = this.storePrefix + 'view/grid/'
+      if (
+        !this.$refs.gridView.matches(':focus-visible') ||
+        this.$store.getters[grid + 'hasSelectedCell'] ||
+        this.isMultiSelectActive ||
+        this.leavingGrid
+      ) {
+        return
+      }
+      const row = this.$store.getters[grid + 'getAllRows'].find((r) => r)
+      const field = this.allVisibleFields[0]
+      if (row && field) {
+        this.$store.dispatch(grid + 'setSelectedCell', {
+          rowId: row.id,
+          fieldId: field.id,
+          fields: this.fields,
+        })
+        this.announceCell(row.id, field.id)
+      }
+    },
+    /** Lets a screen reader say which cell is selected. */
+    announceCell(rowId, fieldId) {
+      const grid = this.storePrefix + 'view/grid/'
+      const row = this.$store.getters[grid + 'getAllRows'].find(
+        (r) => r?.id === rowId
+      )
+      const field = this.allVisibleFields.find((f) => f.id === fieldId)
+      if (!row || !field) {
+        return
+      }
+      const value = this.$registry
+        .get('field', field.type)
+        .toHumanReadableString(field, row[`field_${field.id}`])
+      announce(
+        this.$t('gridView.cellAnnouncement', {
+          field: field.name,
+          value: value || this.$t('gridView.emptyCell'),
+          row: this.$store.getters[grid + 'getRowIndexById'](rowId) + 1,
+        })
+      )
+    },
+    /**
+     * Runs before the selected cell handles the key, because Escape in a cell that is
+     * being edited must only stop the editing.
+     */
+    keyDownCaptureEvent(event) {
+      this.escapeLeavesGrid =
+        event.key === 'Escape' &&
+        !event.isComposing &&
+        this.selectedCellComponents.length > 0 &&
+        this.selectedCellComponents.every((cell) =>
+          cell.canSelectNext(event)
+        ) &&
+        !document.body.classList.contains('prevent-scroll') &&
+        !document.querySelector('.context:not(.visibility-hidden)')
+    },
+    /** Unselects the cell, so that Tab goes to the next control on the page. */
+    leaveGrid() {
+      this.$store.dispatch(this.storePrefix + 'view/grid/setSelectedCell', {
+        rowId: -1,
+        fieldId: -1,
+        fields: this.fields,
+      })
+      this.leavingGrid = true
+      this.$refs.gridView.focus({ preventScroll: true })
+      this.leavingGrid = false
+      announce(this.$t('gridView.leftCells'))
+    },
+    /** The row of the selected cell, if the order of the rows can be changed. */
+    getMovableSelectedRow(event) {
+      const [cell] = this.selectedCellComponents
+      if (
+        this.selectedCellComponents.length !== 1 ||
+        this.isMultiSelectActive ||
+        !cell.canSelectNext(event) ||
+        this.view.sortings.length > 0 ||
+        this.activeGroupBys.length > 0 ||
+        !this.$refs.left.canMoveRow
+      ) {
+        return null
+      }
+      return this.$store.getters[
+        this.storePrefix + 'view/grid/getAllRows'
+      ].find((row) => row?._.selected)
+    },
     async keyDownEvent(event) {
       const { key, shiftKey } = event
+      if (this.escapeLeavesGrid && !event.defaultPrevented) {
+        this.escapeLeavesGrid = false
+        event.preventDefault()
+        this.leaveGrid()
+        return
+      }
+      if (event.altKey && ['ArrowUp', 'ArrowDown'].includes(key)) {
+        const row = this.getMovableSelectedRow(event)
+        if (row) {
+          event.preventDefault()
+          const direction = key === 'ArrowUp' ? 'up' : 'down'
+          const position = this.$store.getters[
+            this.storePrefix + 'view/grid/getRowIndexById'
+          ](row.id)
+          const number =
+            this.view.row_identifier_type === 'id' ? row.id : position + 1
+          await this.moveRow({ row, direction })
+          announce(
+            this.$t(`moveButtons.${direction}Done`, {
+              name: this.$t('gridView.rowName', { number }),
+            })
+          )
+        }
+        return
+      }
       if (
         isButtonOrLinkEvent(event) &&
         !(key === 'Escape' && event.target.closest('.header__filter')) &&

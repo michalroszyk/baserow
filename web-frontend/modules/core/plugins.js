@@ -53,6 +53,15 @@ export class BaserowPlugin extends Registerable {
   }
 
   /**
+   * Return groups of shortcuts for the "Keyboard shortcuts" list in the Help menu, like
+   * `[{ title: 'Table', shortcuts: [{ name: 'Edit cell', keys: ['Enter'] }] }]`. The
+   * key `mod` is shown as ⌘ on a Mac and as Ctrl on other computers.
+   */
+  getKeyboardShortcuts(workspace) {
+    return []
+  }
+
+  /**
    * Every registered plugin can display additional items in the sidebar menu that
    * is shown on pages without a workspace context, like the all workspaces page.
    */

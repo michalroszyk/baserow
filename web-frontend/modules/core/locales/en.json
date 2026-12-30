@@ -239,7 +239,15 @@
     "download": "Download",
     "dismiss": "Dismiss"
   },
+  "keyboardShortcutsModal": {
+    "title": "Keyboard shortcuts",
+    "general": "General",
+    "search": "Search",
+    "undo": "Undo",
+    "redo": "Redo"
+  },
   "sidebar": {
+    "keyboardShortcuts": "Keyboard shortcuts",
     "createWorkspace": "Create workspace",
     "addNewWorkspace": "Add new workspace",
     "noWorkspacesFound": "No matching workspaces",

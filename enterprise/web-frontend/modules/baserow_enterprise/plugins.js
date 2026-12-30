@@ -16,7 +16,10 @@ import AssistantSidebarItem from '@baserow_enterprise/components/assistant/Assis
 import AssistantPanel from '@baserow_enterprise/components/assistant/AssistantPanel'
 import AssistantDashboardPrompt from '@baserow_enterprise/components/assistant/AssistantDashboardPrompt'
 import ServiceFilterKumaPrompt from '@baserow_enterprise/components/assistant/ServiceFilterKumaPrompt'
-import { isAssistantConfigured } from '@baserow_enterprise/utils/assistant'
+import {
+  isAssistantAvailable,
+  isAssistantConfigured,
+} from '@baserow_enterprise/utils/assistant'
 import DateDependencyMenuItem from '@baserow_enterprise/components/dateDependency/DateDependencyMenuItem'
 import DateDependencyFieldTypeIcon from '@baserow_enterprise/components/dateDependency/DateDependencyFieldTypeIcon'
 import ExportWorkspaceModalWarning from '@baserow_enterprise/components/ExportWorkspaceModalWarning'
@@ -29,6 +32,19 @@ export class EnterprisePlugin extends BaserowPlugin {
 
   getSidebarWorkspaceComponents() {
     return [AssistantSidebarItem]
+  }
+
+  getKeyboardShortcuts(workspace) {
+    if (!isAssistantAvailable(this.app, workspace)) {
+      return []
+    }
+    return [
+      {
+        shortcuts: [
+          { name: this.app.$i18n.t('assistant.shortcut'), keys: ['mod', 'J'] },
+        ],
+      },
+    ]
   }
 
   getSidebarWorkspaceMenuComponents(workspace, menu) {

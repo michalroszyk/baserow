@@ -1,0 +1,74 @@
+.shortcut-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+
+  kbd {
+    height: 20px;
+    min-width: 20px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 4px;
+    background-color: $palette-neutral-100;
+    color: $palette-neutral-900;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 20px;
+    text-align: center;
+  }
+}
+
+.sidebar__link-shortcut {
+  margin-left: auto;
+
+  kbd {
+    height: 16px;
+    min-width: 16px;
+    padding: 0;
+    border-radius: 3px;
+    background-color: $palette-neutral-200;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+  }
+}
+
+.shortcut-keys kbd:has(i) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.keyboard-shortcuts + .keyboard-shortcuts {
+  margin-top: 24px;
+}
+
+.keyboard-shortcuts__title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  color: $palette-neutral-900;
+}
+
+.keyboard-shortcuts__list {
+  margin: 0;
+}
+
+.keyboard-shortcuts__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+  border-bottom: 1px solid $palette-neutral-200;
+  font-size: 13px;
+  line-height: 20px;
+
+  dd {
+    display: flex;
+    margin: 0;
+  }
+}

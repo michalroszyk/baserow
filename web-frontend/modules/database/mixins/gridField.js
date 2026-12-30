@@ -145,7 +145,12 @@ export default {
           ArrowDown: 'selectBelow',
         }
         if (this.canSelectNext(event)) {
-          if (Object.keys(arrowKeysMapping).includes(key) && !shiftKey) {
+          if (
+            Object.keys(arrowKeysMapping).includes(key) &&
+            !shiftKey &&
+            // The grid moves the row with these keys.
+            !event.altKey
+          ) {
             event.preventDefault()
             this.$emit(arrowKeysMapping[key])
           } else if (key === 'Tab') {

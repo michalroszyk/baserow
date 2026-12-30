@@ -11,6 +11,11 @@
             v-show="rightSidebarOpen"
             class="tree__icon-right iconoir-view-columns-3"
           ></i>
+          <ShortcutKeys
+            v-show="!rightSidebarOpen"
+            class="sidebar__link-shortcut"
+            :keys="['mod', 'J']"
+          />
         </a>
       </div>
     </li>
@@ -19,6 +24,8 @@
 
 <script>
 import { isAssistantAvailable } from '@baserow_enterprise/utils/assistant'
+import ShortcutKeys from '@baserow/modules/core/components/ShortcutKeys'
+import { isOsSpecificModifierPressed } from '@baserow/modules/core/utils/events'
 import {
   getStoredPanelOpen,
   storePanelOpen,
@@ -26,6 +33,7 @@ import {
 
 export default {
   name: 'AssistantSidebarItem',
+  components: { ShortcutKeys },
   emits: ['toggle-right-sidebar'],
   props: {
     workspace: {
@@ -54,11 +62,27 @@ export default {
     },
   },
   mounted() {
+    window.addEventListener('keydown', this.keyDown)
     if (this.isAvailable && this.opensOnLoad()) {
       this.$nextTick(() => this.toggleRightSidebar(true))
     }
   },
+  beforeUnmount() {
+    window.removeEventListener('keydown', this.keyDown)
+  },
   methods: {
+    keyDown(event) {
+      if (
+        this.isAvailable &&
+        isOsSpecificModifierPressed(event) &&
+        !event.shiftKey &&
+        !event.altKey &&
+        event.key.toLowerCase() === 'j'
+      ) {
+        event.preventDefault()
+        this.toggleRightSidebar()
+      }
+    },
     toggleRightSidebar(value) {
       this.$bus.$emit('toggle-right-sidebar', value)
     },

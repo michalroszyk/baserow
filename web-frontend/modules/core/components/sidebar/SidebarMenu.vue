@@ -246,8 +246,25 @@
                 {{ $t('sidebar.apiDocumentation') }}
               </nuxt-link>
             </li>
+            <li class="context__menu-item">
+              <button
+                type="button"
+                class="context__menu-item-link"
+                @click="showKeyboardShortcuts"
+              >
+                <i
+                  class="context__menu-item-icon iconoir-key-command"
+                  aria-hidden="true"
+                ></i>
+                {{ $t('sidebar.keyboardShortcuts') }}
+              </button>
+            </li>
           </ul>
         </Context>
+        <KeyboardShortcutsModal
+          ref="keyboardShortcuts"
+          :workspace="selectedWorkspace"
+        />
       </li>
     </ul>
   </div>
@@ -263,6 +280,7 @@ import { workspaceLearningResources } from '@baserow/modules/core/utils/workspac
 import sidebarTabOrder from '@baserow/modules/core/directives/sidebarTabOrder'
 import NotificationPanel from '@baserow/modules/core/components/NotificationPanel'
 import BadgeCounter from '@baserow/modules/core/components/BadgeCounter'
+import KeyboardShortcutsModal from '@baserow/modules/core/components/KeyboardShortcutsModal'
 import SidebarSearch from '@baserow/modules/core/components/sidebar/SidebarSearch'
 import SidebarWorkspaceSettingsItems from '@baserow/modules/core/components/sidebar/SidebarWorkspaceSettingsItems.vue'
 import WorkspaceContext from '@baserow/modules/core/components/workspace/WorkspaceContext'
@@ -272,6 +290,7 @@ export default {
   name: 'SidebarMenu',
   directives: { sidebarTabOrder },
   components: {
+    KeyboardShortcutsModal,
     NotificationPanel,
     BadgeCounter,
     SidebarSearch,
@@ -332,6 +351,10 @@ export default {
       return Object.values(this.$registry.getAll('plugin')).flatMap((plugin) =>
         plugin.getSidebarWorkspaceMenuComponents(this.selectedWorkspace, menu)
       )
+    },
+    showKeyboardShortcuts() {
+      this.closeMenu('help')
+      this.$refs.keyboardShortcuts.show()
     },
     toggleMenu(menu, trigger) {
       if (this.openMenu && this.openMenu !== menu) {

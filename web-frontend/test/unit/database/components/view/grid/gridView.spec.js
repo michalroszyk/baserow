@@ -465,6 +465,7 @@ describe('GridView component', () => {
         $store: { getters: {}, dispatch },
         scrollToGroupByRowIfNeeded: vi.fn(),
         _emitPresenceCellFocus: vi.fn(),
+        announceCell: vi.fn(),
       },
       { row: { id: 10 }, field, direction }
     )
