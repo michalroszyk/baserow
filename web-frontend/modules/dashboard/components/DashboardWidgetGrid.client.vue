@@ -80,6 +80,10 @@
           :store-prefix="storePrefix"
           :data-testid="`dashboard-widget-${layoutItem.i}`"
           :is-layout-editable="canManipulateLayout"
+          :move-directions="getMoveDirections(layoutItem)"
+          :grid-item="layoutItem"
+          @move-widget="moveWidget(layoutItem, $event)"
+          @resize-widget="resizeWidget(layoutItem, $event)"
           @delete-widget="deleteWidget"
         />
       </GridItem>
@@ -99,6 +103,7 @@ import {
   createWidgetGridLayout,
   getWidgetGridItemConstraints,
   getWidgetPreviewPosition,
+  moveWidgetGridLayout,
   resizeWidgetGridLayout,
   toWidgetLayoutPayload,
 } from '@baserow/modules/dashboard/utils/widgetGridLayout'
@@ -416,6 +421,42 @@ export default {
       }
 
       this.startInteraction()
+    },
+    /** The directions in which the arrows of the widget can move it. */
+    getMoveDirections(layoutItem) {
+      if (!this.isEditMode || !this.canUpdateLayout) {
+        return []
+      }
+      return ['up', 'down', 'left', 'right'].filter(
+        (direction) =>
+          moveWidgetGridLayout(this.layout, layoutItem.i, direction) !== null
+      )
+    },
+    /** Moves the widget without dragging it. */
+    moveWidget(layoutItem, direction) {
+      const layout = moveWidgetGridLayout(this.layout, layoutItem.i, direction)
+      if (layout) {
+        this.saveLayout(layout)
+      }
+    },
+    /** Changes the width of the widget without dragging its corner. */
+    resizeWidget(layoutItem, width) {
+      this.saveLayout(
+        resizeWidgetGridLayout(
+          createWidgetGridLayout(this.widgets),
+          layoutItem.i,
+          width,
+          layoutItem.h
+        )
+      )
+    },
+    saveLayout(layout) {
+      if (!this.canManipulateLayout) {
+        return
+      }
+      this.isInteracting = true
+      this.layout = layout
+      this.persistLayout(layout)
     },
     clearResizeState() {
       this.resizeState = null

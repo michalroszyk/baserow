@@ -101,7 +101,10 @@
   },
   "widgetContext": {
     "delete": "Delete",
-    "addFilter": "Add a filter for this widget"
+    "addFilter": "Add a filter for this widget",
+    "small": "Small",
+    "medium": "Medium",
+    "wide": "Wide"
   },
   "trashType": {
     "widget": "widget"

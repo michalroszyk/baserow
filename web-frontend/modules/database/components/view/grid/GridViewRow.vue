@@ -76,11 +76,19 @@
                 {{ rowIdentifier }}
               </div>
             </div>
-            <div
+            <MoveButtons
               v-if="!readOnly && canDrag"
-              class="grid-view__row-drag"
-              @mousedown="startDragging($event, row)"
-            ></div>
+              class="grid-view__row-move"
+              :name="$t('gridView.rowName', { number: rowIdentifier })"
+              :directions="moveDirections"
+              :focusable="false"
+              @move="$emit('row-move', { row, direction: $event })"
+            >
+              <div
+                class="grid-view__row-drag"
+                @mousedown="startDragging($event, row)"
+              ></div>
+            </MoveButtons>
             <component
               :is="rowExpandButton"
               v-if="!row._.loading"
@@ -275,6 +283,7 @@ export default {
     'editing-changed',
     'refresh-row',
     'row-dragging',
+    'row-move',
     'row-hover',
     'row-context',
   ],
@@ -359,6 +368,14 @@ export default {
           entry.presence_id
         ),
       }
+    },
+    moveDirections() {
+      const rowCount =
+        this.$store.getters[this.storePrefix + 'view/grid/getCount']
+      return [
+        ...(this.count > 1 ? ['up'] : []),
+        ...(this.count < rowCount ? ['down'] : []),
+      ]
     },
     rowIdentifier() {
       switch (this.rowIdentifierType) {

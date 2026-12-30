@@ -1,0 +1,23 @@
+// The arrows of `MoveButtons` lie in the space between the items of a list. That space
+// belongs to the hovered item, otherwise the arrows disappear while the mouse moves to them.
+@mixin move-buttons-space($size) {
+  position: relative;
+
+  &:hover {
+    z-index: 1;
+
+    &::before,
+    &::after {
+      @include absolute(auto, 0, 100%, 0);
+
+      content: '';
+      z-index: -1;
+      height: $size;
+    }
+
+    &::after {
+      top: 100%;
+      bottom: auto;
+    }
+  }
+}

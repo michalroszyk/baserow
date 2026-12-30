@@ -187,6 +187,20 @@
     "title": "Note",
     "show": "Show note"
   },
+  "moveButtons": {
+    "up": "Move up",
+    "down": "Move down",
+    "left": "Move left",
+    "right": "Move right",
+    "upName": "Move {name} up",
+    "downName": "Move {name} down",
+    "leftName": "Move {name} left",
+    "rightName": "Move {name} right",
+    "upDone": "{name} moved up",
+    "downDone": "{name} moved down",
+    "leftDone": "{name} moved left",
+    "rightDone": "{name} moved right"
+  },
   "modal": {
     "expandSidebar": "Expand sidebar",
     "collapseSidebar": "Collapse sidebar"

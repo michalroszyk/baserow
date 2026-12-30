@@ -16,7 +16,14 @@
         }"
         class="select-options__item"
       >
-        <div class="select-options__drag-handle" data-sortable-handle></div>
+        <MoveButtons
+          class="select-options__move"
+          :name="item.value || $t('fieldSelectOptions.unnamed')"
+          :first="index === 0"
+          :last="index === options.length - 1"
+        >
+          <div class="select-options__drag-handle" data-sortable-handle></div>
+        </MoveButtons>
         <a
           :ref="'color-select-' + index"
           :class="'select-options__color' + ' background-color--' + item.color"

@@ -49,11 +49,14 @@
           }"
           :set="field = getField(groupBy.field)"
         >
-          <a
+          <MoveButtons
             v-if="!disableGroupBy"
-            class="group-bys__handle"
-            data-group-by-handle
-          ></a>
+            :name="field?.name || ''"
+            :first="index === 0"
+            :last="index === view.group_bys.length - 1"
+          >
+            <a class="group-bys__handle" data-group-by-handle></a>
+          </MoveButtons>
           <a
             v-if="!disableGroupBy"
             class="group-bys__remove"

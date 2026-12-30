@@ -55,7 +55,7 @@
     <div v-auto-overflow-scroll class="hidings__body">
       <ul class="hidings__list margin-top-1 margin-bottom-0">
         <li
-          v-for="field in filteredFields"
+          v-for="(field, index) in filteredFields"
           :key="field.id"
           v-sortable="{
             id: field.id,
@@ -64,7 +64,13 @@
           }"
           class="hidings__item"
         >
-          <a class="hidings__item-handle" data-field-handle></a>
+          <MoveButtons
+            :name="field.name"
+            :first="index === 0"
+            :last="index === filteredFields.length - 1"
+          >
+            <a class="hidings__item-handle" data-field-handle></a>
+          </MoveButtons>
           <SwitchInput
             v-if="allowHidingFields"
             small

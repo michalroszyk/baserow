@@ -6,12 +6,16 @@
       @click="select()"
     >
       <div class="form-view__field-head">
-        <a
+        <MoveButtons
           v-if="addHandle"
           v-show="!readOnly"
-          class="form-view__field-head-handle"
-          data-field-handle
-        ></a>
+          class="form-view__field-head-move"
+          :name="field.name"
+          :first="first"
+          :last="last"
+        >
+          <a class="form-view__field-head-handle" data-field-handle></a>
+        </MoveButtons>
 
         <i
           class="form-view__field-head-icon"
@@ -224,6 +228,14 @@ export default {
     readOnly: {
       type: Boolean,
       required: true,
+    },
+    first: {
+      type: Boolean,
+      default: false,
+    },
+    last: {
+      type: Boolean,
+      default: false,
     },
     addHandle: {
       type: Boolean,

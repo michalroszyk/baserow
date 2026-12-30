@@ -80,7 +80,7 @@
       </div>
       <div class="form-view__fields">
         <FormViewField
-          v-for="field in fields"
+          v-for="(field, index) in fields"
           :key="field.id"
           v-sortable="{
             enabled: !readOnly,
@@ -94,6 +94,8 @@
           :field="field"
           :field-options="fieldOptions[field.id]"
           :fields="fields"
+          :first="index === 0"
+          :last="index === fields.length - 1"
           :read-only="readOnly"
           :get-scroll-area-element="getScrollAreaElement"
           @hide="updateFieldOptionsOfField(view, field, { enabled: false })"

@@ -96,10 +96,20 @@
               :class="{
                 'kanban-view__stack-card--dragging': slot.row._.dragging,
               }"
+              :data-kanban-card="slot.row?.id"
               v-bind="$attrs"
               @mousedown="cardDown($event, slot.row)"
               @mousemove="cardMoveOver($event, slot.row)"
-            ></RowCard>
+            >
+              <MoveButtons
+                v-if="canMoveCards && slot.row"
+                class="kanban-view__card-move"
+                inline
+                :name="getCardName(slot.row)"
+                :directions="getCardDirections(slot.row)"
+                @move="moveCard(slot.row, $event)"
+              />
+            </RowCard>
           </div>
           <div v-if="error" class="margin-top-2">
             <a @click="fetch('click')">
@@ -265,6 +275,23 @@ export default {
     dragRestrictedBySort() {
       return this.view.sortings.length > 0
     },
+    canMoveCards() {
+      return (
+        !this.readOnly &&
+        this.hasTableOrViewPermission(
+          'database.table.move_row',
+          'database.table.view.move_row'
+        )
+      )
+    },
+    stackIds() {
+      return [
+        'null',
+        ...this.singleSelectField.select_options.map((o) => String(o.id)),
+      ].filter((id) =>
+        this.$store.getters[this.storePrefix + 'view/kanban/stackExists'](id)
+      )
+    },
     singleSelectFieldId() {
       return this.$store.getters[
         this.$props.storePrefix + 'view/kanban/getSingleSelectFieldId'
@@ -372,13 +399,7 @@ export default {
       this.$el.mouseUpEvent = (event) => this.cardUp(event)
       window.addEventListener('mouseup', this.$el.mouseUpEvent)
 
-      if (
-        !this.readOnly &&
-        this.hasTableOrViewPermission(
-          'database.table.move_row',
-          'database.table.view.move_row'
-        )
-      ) {
+      if (this.canMoveCards) {
         const rect = event.target.getBoundingClientRect()
         this.downCardClientX = event.clientX
         this.downCardClientY = event.clientY
@@ -434,6 +455,92 @@ export default {
 
       this.copyElement.style.top = event.clientY - this.downCardTop + 'px'
       this.copyElement.style.left = event.clientX - this.downCardLeft + 'px'
+    },
+    getCardName(row) {
+      const primary = this.fields.find((field) => field.primary)
+      const name = primary
+        ? this.$registry
+            .get('field', primary.type)
+            .toHumanReadableString(primary, row[`field_${primary.id}`])
+        : ''
+      return name || this.$t('gridView.rowName', { number: row.id })
+    },
+    /**
+     * The directions in which the card can be moved with the arrows. The position
+     * inside a stack is fixed if the view has a sort.
+     */
+    getCardDirections(row) {
+      const index = this.stack.results.findIndex((r) => r.id === row.id)
+      const stackIndex = this.stackIds.indexOf(String(this.id))
+      const fieldType = this.$registry.get('field', this.singleSelectField.type)
+      const canChangeStack = fieldType.canWriteFieldValues(
+        this.singleSelectField
+      )
+      const directions = {
+        up: !this.dragRestrictedBySort && index > 0,
+        down:
+          !this.dragRestrictedBySort && index < this.stack.results.length - 1,
+        left: canChangeStack && stackIndex > 0,
+        right: canChangeStack && stackIndex < this.stackIds.length - 1,
+      }
+      return Object.keys(directions).filter((key) => directions[key])
+    },
+    /**
+     * Moves the card with the arrows. It goes through the same store actions as the
+     * drag, so the backend call and the undo are the same.
+     */
+    async moveCard(row, direction) {
+      if (this.draggingRow !== null) {
+        return
+      }
+
+      const store = this.storePrefix + 'view/kanban/'
+      const stackId = String(this.id)
+      const index = this.stack.results.findIndex((r) => r.id === row.id)
+      let targetStackId = stackId
+      let targetIndex = direction === 'up' ? index - 1 : index + 1
+
+      await this.$store.dispatch(store + 'startRowDrag', { row })
+
+      if (['left', 'right'].includes(direction)) {
+        const offset = direction === 'left' ? -1 : 1
+        targetStackId = this.stackIds[this.stackIds.indexOf(stackId) + offset]
+        const targetStack =
+          this.$store.getters[store + 'getStack'](targetStackId)
+        targetIndex = this.dragRestrictedBySort
+          ? this.sortedIndexInStack(targetStackId)
+          : Math.min(index, targetStack.results.length)
+      }
+
+      await this.$store.dispatch(store + 'forceMoveRowTo', {
+        row,
+        targetStackId,
+        targetIndex,
+      })
+      this.focusCardArrow(row, direction)
+
+      try {
+        await this.$store.dispatch(store + 'stopRowDrag', {
+          table: this.table,
+          fields: this.fields,
+          view: this.view,
+        })
+      } catch (error) {
+        notifyIf(error)
+      }
+      this.focusCardArrow(row, direction)
+    },
+    /**
+     * The card is rendered by another element after it moved, so the focus must
+     * follow it there.
+     */
+    async focusCardArrow(row, direction) {
+      await this.$nextTick()
+      const card = document.querySelector(`[data-kanban-card="${row.id}"]`)
+      const button =
+        card?.querySelector(`[data-direction="${direction}"]:not(:disabled)`) ||
+        card?.querySelector('[data-direction]:not(:disabled)')
+      button?.focus()
     },
     async cardUp() {
       if (this.draggingRow !== null) {

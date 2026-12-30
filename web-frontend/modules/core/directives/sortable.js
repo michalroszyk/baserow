@@ -37,6 +37,34 @@ let parent
 let scrollableParent
 let indicator
 
+/**
+ * Moves an element that uses the `v-sortable` directive one or more positions up
+ * (negative offset) or down, without dragging. It calls the same update function.
+ */
+export const moveSortableElement = (el, offset) => {
+  if (!el.sortableEnabled) {
+    return
+  }
+
+  const oldOrder = [...el.parentNode.childNodes]
+    .filter((e) => e.nodeType === 1 && e.sortableId !== undefined)
+    .map((e) => e.sortableId)
+  const newOrder = oldOrder.filter((id) => id !== el.sortableId)
+  const targetIndex = oldOrder.indexOf(el.sortableId) + offset
+
+  if (targetIndex < 0 || targetIndex > newOrder.length) {
+    return
+  }
+
+  newOrder.splice(targetIndex, 0, el.sortableId)
+  el.sortableUpdate(
+    newOrder,
+    oldOrder,
+    el.sortableId,
+    newOrder[targetIndex + 1] || null
+  )
+}
+
 export default {
   /**
    * Called when the directive must bind to the element. It will register the
@@ -106,6 +134,8 @@ export default {
   },
   updated(el, binding) {
     el.sortableId = binding.value.id
+    el.sortableUpdate = binding.value.update
+    el.setAttribute('data-sortable-item', '')
     el.sortableEnabled =
       binding.value.enabled || binding.value.enabled === undefined
     el.sortableMarginLeft = binding.value.marginLeft

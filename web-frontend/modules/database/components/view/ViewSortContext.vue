@@ -37,7 +37,14 @@
           }"
           :set="field = getField(sort.field)"
         >
-          <a v-if="!disableSort" class="sortings__handle" data-sort-handle></a>
+          <MoveButtons
+            v-if="!disableSort"
+            :name="field?.name || ''"
+            :first="index === 0"
+            :last="index === view.sortings.length - 1"
+          >
+            <a class="sortings__handle" data-sort-handle></a>
+          </MoveButtons>
           <a
             v-if="!disableSort"
             class="sortings__remove"

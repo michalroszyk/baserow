@@ -1,6 +1,7 @@
 import {
   createWidgetGridLayout,
   getWidgetGridItemConstraints,
+  moveWidgetGridLayout,
   resizeWidgetGridLayout,
   toWidgetLayoutPayload,
 } from '@baserow/modules/dashboard/utils/widgetGridLayout'
@@ -20,6 +21,35 @@ const summary = (id, gridX, gridY, gridWidth, gridHeight) => ({
 })
 
 describe('widgetGridLayout', () => {
+  test('moves a widget past its neighbor', () => {
+    const layout = [
+      { i: 1, x: 0, y: 0, w: 2, h: 4 },
+      { i: 2, x: 2, y: 0, w: 4, h: 4 },
+      { i: 3, x: 0, y: 4, w: 6, h: 6 },
+    ]
+    const positions = (id, direction) =>
+      moveWidgetGridLayout(layout, id, direction)?.map(({ i, x, y }) => [
+        i,
+        x,
+        y,
+      ])
+
+    expect(positions(1, 'right')).toEqual([
+      [1, 4, 0],
+      [2, 0, 0],
+      [3, 0, 4],
+    ])
+    // The widget goes to the top and the two others end up below it.
+    expect(positions(3, 'up')).toEqual([
+      [1, 0, 6],
+      [2, 2, 6],
+      [3, 0, 0],
+    ])
+    expect(positions(1, 'left')).toBeUndefined()
+    expect(positions(3, 'down')).toBeUndefined()
+    expect(layout[0]).toEqual({ i: 1, x: 0, y: 0, w: 2, h: 4 })
+  })
+
   test('keeps the canonical six-column layout', () => {
     const layout = createWidgetGridLayout([
       summary(2, 2, 0, 4, 4),

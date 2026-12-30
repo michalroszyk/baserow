@@ -49,8 +49,8 @@
 
 .hidings__item {
   @include flex-align-items(8px);
+  @include move-buttons-space(10px);
 
-  position: relative;
   display: flex;
   margin-bottom: 10px;
   padding: 0;

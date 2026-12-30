@@ -14,6 +14,8 @@
       ref="context"
       :widget="widget"
       :dashboard="dashboard"
+      :grid-item="gridItem"
+      @resize-widget="$emit('resize-widget', $event)"
       @delete-widget="$emit('delete-widget', $event)"
     ></WidgetContext>
   </div>
@@ -34,7 +36,12 @@ export default {
       type: Object,
       required: true,
     },
+    gridItem: {
+      type: Object,
+      required: false,
+      default: null,
+    },
   },
-  emits: ['delete-widget'],
+  emits: ['delete-widget', 'resize-widget'],
 }
 </script>

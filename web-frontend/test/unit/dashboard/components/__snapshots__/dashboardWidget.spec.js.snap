@@ -11,7 +11,8 @@ exports[`DashboardWidget > retains loaded content during refresh > refreshing 1`
         <!--v-if-->
       </div>
       <!--v-if-->
-    </div><button class="widget-context-menu-button" widget="[object Object]" dashboard="[object Object]">⋮</button>
+    </div>
+    <!--v-if--><button class="widget-context-menu-button" widget="[object Object]" dashboard="[object Object]">⋮</button>
   </div><span class="dashboard-widget__refreshing" role="status" aria-label="dashboard.widgetsLoading"></span>
   <div class="loading-widget-content" widget="[object Object]" store-prefix="">false</div>
 </div>"

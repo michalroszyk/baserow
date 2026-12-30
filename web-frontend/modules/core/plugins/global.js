@@ -6,6 +6,8 @@ import Button from '@baserow/modules/core/components/Button'
 import ButtonAdd from '@baserow/modules/core/components/ButtonAdd'
 import ButtonFloating from '@baserow/modules/core/components/ButtonFloating'
 import ButtonIcon from '@baserow/modules/core/components/ButtonIcon'
+import CollapsiblePanel from '@baserow/modules/core/components/CollapsiblePanel'
+import MoveButtons from '@baserow/modules/core/components/MoveButtons'
 import ButtonText from '@baserow/modules/core/components/ButtonText'
 import CallToAction from '@baserow/modules/core/components/CallToAction.vue'
 import Checkbox from '@baserow/modules/core/components/Checkbox'
@@ -93,6 +95,8 @@ function setupVue(app) {
   app.component('ButtonFloating', ButtonFloating)
   app.component('ButtonAdd', ButtonAdd)
   app.component('ButtonIcon', ButtonIcon)
+  app.component('MoveButtons', MoveButtons)
+  app.component('CollapsiblePanel', CollapsiblePanel)
   app.component('Chips', Chips)
   app.component('RadioButton', RadioButton)
   app.component('Thumbnail', Thumbnail)

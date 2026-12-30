@@ -47,6 +47,7 @@
       @edit-modal="$emit('edit-modal', $event)"
       @refresh-row="$emit('refresh-row', $event)"
       @row-dragging="$emit('row-dragging', $event)"
+      @row-move="$emit('row-move', $event)"
       @row-hover="$emit('row-hover', $event)"
       @row-context="$emit('row-context', $event)"
     />
@@ -156,6 +157,7 @@ export default {
     'editing-changed',
     'refresh-row',
     'row-dragging',
+    'row-move',
     'row-hover',
     'row-context',
   ],

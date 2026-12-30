@@ -186,6 +186,23 @@
   }
 }
 
+.kanban-view__card-move {
+  @include absolute(8px, 8px, auto, auto);
+
+  .move-buttons__button {
+    background-color: $white;
+
+    &:hover {
+      background-color: $palette-neutral-100;
+    }
+  }
+
+  // The content of a card doesn't receive any pointer events, but the arrows must.
+  .kanban-view__stack-card & .move-buttons__button {
+    pointer-events: auto;
+  }
+}
+
 .kanban-view__stack-foot {
   display: flex;
   justify-content: center;

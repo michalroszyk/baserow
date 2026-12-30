@@ -56,6 +56,7 @@
       @row-hover="setRowHover($event.row, $event.value)"
       @row-context="showRowContext($event.event, $event.row)"
       @row-dragging="rowDragStart"
+      @row-move="moveRow"
       @row-select="handleRowSelect"
       @cell-mousedown-left="multiSelectStart"
       @cell-mouseover="multiSelectHold"
@@ -144,6 +145,7 @@
       @paste="multiplePasteFromCell"
       @edit="editValue"
       @row-dragging="rowDragStart"
+      @row-move="moveRow"
       @cell-mousedown-left="multiSelectStart"
       @cell-mouseover="multiSelectHold"
       @cell-mouseup-left="multiSelectStop"
@@ -1426,6 +1428,39 @@ export default {
      */
     rowDragStart({ event, row }) {
       this.$refs.rowDragging.start(row, event)
+    },
+    /**
+     * Moves the row one position up or down. The alternative for dragging the row.
+     */
+    async moveRow({ row, direction }) {
+      const grid = this.storePrefix + 'view/grid/'
+      const rows = this.$store.getters[grid + 'getAllRows']
+      const index = rows.findIndex((r) => r.id === row.id)
+      const target = direction === 'up' ? index - 1 : index + 2
+      const isLastRow =
+        this.$store.getters[grid + 'getRowIndexById'](row.id) + 2 >=
+        this.$store.getters[grid + 'getCount']
+
+      if (
+        index === -1 ||
+        (!rows[target] && !(direction === 'down' && isLastRow))
+      ) {
+        return
+      }
+
+      const element = this.$refs.right.$refs.body
+      try {
+        await this.$store.dispatch(grid + 'moveRow', {
+          table: this.table,
+          grid: this.view,
+          fields: this.fields,
+          getScrollTop: () => element.scrollTop,
+          row,
+          before: rows[target] || null,
+        })
+      } catch (error) {
+        notifyIf(error, 'row')
+      }
     },
     /**
      * When the modal hides and the related row does not match the filters anymore it

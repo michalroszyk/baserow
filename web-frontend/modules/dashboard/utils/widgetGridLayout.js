@@ -135,6 +135,76 @@ export function resizeWidgetGridLayout(layout, widgetId, width, height) {
   return layout.map((item) => byId.get(String(item.i)))
 }
 
+/** Move every widget up to the first row where it fits, like the grid does. */
+function compactLayout(layout) {
+  const placed = []
+  const byPosition = [...layout].sort(
+    (first, second) => first.y - second.y || first.x - second.x
+  )
+  for (const source of byPosition) {
+    const item = { ...source, y: firstAvailableRow(placed, source, source.y) }
+    while (
+      item.y > 0 &&
+      !placed.some((other) => collides({ ...item, y: item.y - 1 }, other))
+    ) {
+      item.y--
+    }
+    placed.push(item)
+  }
+  const byId = new Map(placed.map((item) => [String(item.i), item]))
+  return layout.map((item) => byId.get(String(item.i)))
+}
+
+/**
+ * Moves a widget past its neighbor in the given direction: up, down, left or right.
+ * Returns null if there is no neighbor to change places with.
+ */
+export function moveWidgetGridLayout(layout, widgetId, direction) {
+  const items = layout.map((item) => ({ ...item }))
+  const moved = items.find((item) => String(item.i) === String(widgetId))
+  const isVertical = direction === 'up' || direction === 'down'
+  const isBackward = direction === 'up' || direction === 'left'
+  const [start, size] = isVertical ? ['y', 'h'] : ['x', 'w']
+  const [crossStart, crossSize] = isVertical ? ['x', 'w'] : ['y', 'h']
+
+  const neighbors = items
+    .filter(
+      (item) =>
+        item !== moved &&
+        item[crossStart] < moved[crossStart] + moved[crossSize] &&
+        moved[crossStart] < item[crossStart] + item[crossSize] &&
+        (isBackward ? item[start] < moved[start] : item[start] > moved[start])
+    )
+    .sort((first, second) =>
+      isBackward ? second[start] - first[start] : first[start] - second[start]
+    )
+  if (neighbors.length === 0) {
+    return null
+  }
+
+  const neighbor = neighbors[0]
+  const [front, back] = isBackward ? [moved, neighbor] : [neighbor, moved]
+  const [first, second] = isBackward ? [neighbor, moved] : [moved, neighbor]
+  const end = second[start] + second[size]
+  front[start] = first[start]
+  if (isVertical) {
+    back[start] = front[start] + front[size]
+  } else {
+    back[start] = end - back[size]
+  }
+
+  // Everything else gives way to the two widgets that changed places.
+  const placed = [front, back]
+  items
+    .filter((item) => item !== front && item !== back)
+    .sort((a, b) => a.y - b.y || a.x - b.x)
+    .forEach((item) => {
+      item.y = firstAvailableRow(placed, item, item.y)
+      placed.push(item)
+    })
+  return compactLayout(items)
+}
+
 /**
  * Projects narrow viewing layouts into rows without changing saved geometry.
  * Editing and wide viewing use the canonical six-column coordinates.

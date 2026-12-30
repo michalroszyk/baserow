@@ -60,10 +60,20 @@
           {{ widget.description }}
         </div>
       </div>
+      <MoveButtons
+        v-if="isEditMode && moveDirections.length > 0"
+        class="dashboard-widget__move"
+        inline
+        :name="widget.title"
+        :directions="moveDirections"
+        @move="$emit('move-widget', $event)"
+      />
       <WidgetContextMenu
         v-if="isEditMode"
         :widget="widget"
         :dashboard="dashboard"
+        :grid-item="gridItem"
+        @resize-widget="$emit('resize-widget', $event)"
         @delete-widget="$emit('delete-widget', $event)"
       ></WidgetContextMenu>
     </div>
@@ -81,10 +91,20 @@
       :class="{ 'dashboard-widget__content--locked': areControlsLocked }"
     >
       <template v-if="!widgetType.hasCard && isEditMode" #actions>
+        <MoveButtons
+          v-if="moveDirections.length > 0"
+          class="dashboard-widget__move dashboard-widget__move--plain"
+          inline
+          :name="widget.title || widgetType.name"
+          :directions="moveDirections"
+          @move="$emit('move-widget', $event)"
+        />
         <WidgetContextMenu
           class="dashboard-widget__actions"
           :widget="widget"
           :dashboard="dashboard"
+          :grid-item="gridItem"
+          @resize-widget="$emit('resize-widget', $event)"
           @delete-widget="$emit('delete-widget', $event)"
         />
       </template>
@@ -118,8 +138,18 @@ export default {
       required: false,
       default: false,
     },
+    moveDirections: {
+      type: Array,
+      required: false,
+      default: () => [],
+    },
+    gridItem: {
+      type: Object,
+      required: false,
+      default: null,
+    },
   },
-  emits: ['delete-widget'],
+  emits: ['delete-widget', 'move-widget', 'resize-widget'],
   computed: {
     isSelected() {
       return this.selectedWidgetId === this.widget.id && this.isEditMode

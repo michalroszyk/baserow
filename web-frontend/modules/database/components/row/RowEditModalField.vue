@@ -1,10 +1,15 @@
 <template>
   <div class="control">
     <div class="control__label control__label--small">
-      <a
-        :class="{ 'row-modal__field-item-handle': sortable }"
-        data-field-handle
-      ></a>
+      <MoveButtons
+        v-if="sortable"
+        class="row-modal__field-item-move"
+        :name="field.name"
+        :first="first"
+        :last="last"
+      >
+        <a class="row-modal__field-item-handle" data-field-handle></a>
+      </MoveButtons>
       <i :class="field._.type.iconClass"></i>
       <label :id="labelId" :for="inputId">{{ field.name }}</label>
       <span v-if="field.description" :id="descriptionId" hidden>{{
@@ -96,6 +101,14 @@ export default {
       required: true,
     },
     sortable: {
+      type: Boolean,
+      default: false,
+    },
+    first: {
+      type: Boolean,
+      default: false,
+    },
+    last: {
       type: Boolean,
       default: false,
     },

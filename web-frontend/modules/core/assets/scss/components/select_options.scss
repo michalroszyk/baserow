@@ -3,6 +3,8 @@
 }
 
 .select-options__item {
+  @include move-buttons-space(12px);
+
   display: flex;
   gap: 10px;
   margin: 12px 0;
@@ -37,6 +39,11 @@
   &:hover {
     color: $color-neutral-400;
   }
+}
+
+.select-options__item .move-buttons {
+  align-self: stretch;
+  align-items: stretch;
 }
 
 .select-options__drag-handle {

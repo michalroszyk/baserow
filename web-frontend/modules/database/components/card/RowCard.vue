@@ -52,6 +52,7 @@
         </div>
       </div>
     </RecursiveWrapper>
+    <slot></slot>
   </div>
 </template>
 

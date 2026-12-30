@@ -1,0 +1,87 @@
+// Arrows that move an item without dragging. They sit above and below the drag handle,
+// so they don't take any width from the item.
+.move-buttons {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.move-buttons__button {
+  @include absolute(auto, auto, auto, 50%);
+  @include rounded($rounded);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 12px;
+  margin: 0 0 0 -8px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: $palette-neutral-900;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+
+  &:hover {
+    color: $palette-neutral-1200;
+    background-color: $palette-neutral-100;
+  }
+}
+
+.move-buttons__button--up {
+  bottom: 100%;
+}
+
+.move-buttons__button--down {
+  top: 100%;
+}
+
+.move-buttons--inline {
+  gap: 2px;
+
+  .move-buttons__button {
+    position: static;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    font-size: 16px;
+  }
+}
+
+.grid-view__row--hover .move-buttons__button,
+.kanban-view__stack-card:hover .move-buttons__button,
+.dashboard-widget:hover .move-buttons__button,
+[data-sortable-item]:hover .move-buttons__button {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+// An item with keyboard focus lies over the arrows of an item under the mouse.
+.move-buttons:has(:focus-visible) {
+  z-index: 1;
+
+  .move-buttons__button {
+    opacity: 1;
+    pointer-events: auto;
+    background-color: $white;
+  }
+}
+
+.move-buttons .move-buttons__button:disabled {
+  display: none;
+}
+
+.announcer {
+  @include absolute(0, auto, auto, 0);
+
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

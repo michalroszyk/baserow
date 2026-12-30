@@ -1,7 +1,7 @@
 <template>
   <ul class="row-modal__field-list margin-bottom-0">
     <li
-      v-for="field in fields"
+      v-for="(field, index) in fields"
       :key="'row-edit-field-' + field.id"
       v-sortable="{
         enabled: fieldIsSortable(field),
@@ -25,6 +25,8 @@
         :table="table"
         :database="database"
         :sortable="sortable && fieldIsSortable(field)"
+        :first="index === 0"
+        :last="index === fields.length - 1"
         :can-modify-fields="canModifyFields"
         :all-fields-in-table="allFieldsInTable"
         :touched="touched"
